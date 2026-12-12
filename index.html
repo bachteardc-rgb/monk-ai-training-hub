@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f0">
+<meta name="color-scheme" content="light dark">
+<title>승려연수 AI 실습 사이트</title>
+<style>
+:root{
+  --paper:#faf7f0; --paper2:#f4eee1; --card:#fffdf8;
+  --ink:#22281f; --muted:#6f6a5e; --line:#e3dac9;
+  --brand:#1f4d3a; --brand-text:#1f4d3a; --brand-soft:#e8efe9; --on-brand:#ffffff;
+  --gold:#b45309; --gold-soft:#f7e9d4; --gold-line:#e0b070;
+  --warn:#a8430a;
+  --shadow:0 1px 2px rgba(31,77,58,.05), 0 8px 24px rgba(31,77,58,.06);
+  --serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141a16; --paper2:#1b231d; --card:#1e2620;
+    --ink:#efe9dd; --muted:#b3ada0; --line:#324035;
+    --brand:#3f8f6c; --brand-text:#a9d8bd; --brand-soft:#22322a; --on-brand:#08120d;
+    --gold:#e0a860; --gold-soft:#33281a; --gold-line:#8a6432;
+    --warn:#f0a878;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.62;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  background-image:
+    radial-gradient(1200px 420px at 50% -160px, rgba(31,77,58,.07), rgba(31,77,58,0) 70%),
+    repeating-linear-gradient(0deg, rgba(120,100,70,.022) 0 1px, rgba(0,0,0,0) 1px 4px);
+}
+@media (prefers-color-scheme: dark){
+  body{background-image:radial-gradient(1200px 420px at 50% -160px, rgba(120,200,160,.08), rgba(0,0,0,0) 70%);}
+}
+.wrap{max-width:940px; margin:0 auto; padding:0 18px}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:12px; top:12px; background:var(--card); padding:10px 14px; border-radius:10px; z-index:99}
+
+/* ── header ─────────────────────────────── */
+.site-head{padding:26px 0 0}
+.head-inner{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap}
+.titles{flex:1 1 260px; min-width:0}
+.mark{flex:0 0 auto; width:52px; height:52px; border-radius:50%; border:1px solid var(--gold-line);
+  display:flex; align-items:center; justify-content:center; background:var(--card); box-shadow:var(--shadow)}
+.mark svg{width:30px; height:30px; display:block}
+.eyebrow{margin:0 0 6px; font-size:12.5px; letter-spacing:.14em; color:var(--brand-text); font-weight:700}
+h1{margin:0; font-family:var(--serif); font-weight:700; font-size:27px; line-height:1.25; letter-spacing:-.01em}
+.sub{margin:8px 0 0; font-size:15px; color:var(--muted)}
+.progress{margin-left:auto; flex:0 0 auto; text-align:right; padding-top:4px}
+@media (max-width:640px){
+  .mark{width:44px;height:44px}
+  .mark svg{width:26px;height:26px}
+  .progress{margin-left:0; width:100%; display:flex; align-items:center; gap:10px; text-align:left; padding-top:2px}
+  .pnum{font-size:15px; order:2}
+  .pnum b{font-size:18px}
+  .plabel{order:1; font-size:11.5px}
+  .pbar{order:3; flex:1 1 auto; width:auto; margin-top:0}
+  h1{font-size:24px}
+  .sub{font-size:14px}
+}
+.pnum{font-family:var(--serif); font-size:20px; font-weight:700; color:var(--brand-text)}
+.pnum b{font-size:26px}
+.plabel{display:block; font-size:12px; letter-spacing:.1em; color:var(--muted)}
+.pbar{width:110px; height:5px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden}
+.pbar i{display:block; height:100%; width:0; background:var(--gold); border-radius:99px; transition:width .4s}
+.headrule{margin:20px 0 0; border:0; border-top:1px solid var(--gold-line); position:relative}
+.headrule:after{content:""; display:block; border-top:1px solid var(--line); margin-top:3px}
+
+/* ── our info bar ───────────────────────── */
+.infobar{border-bottom:1px solid var(--line); background:var(--paper)}
+.info-toggle{display:flex; align-items:center; gap:10px; width:100%; background:none; border:0; padding:11px 0;
+  font:inherit; color:var(--ink); cursor:pointer; text-align:left}
+.ititle{font-weight:700; font-size:14px; color:var(--brand-text); letter-spacing:.02em; flex:0 0 auto}
+.ichips{display:flex; gap:6px; overflow:hidden; flex:1 1 auto; min-width:0}
+.ichip{font-size:12.5px; color:var(--muted); background:var(--paper2); border:1px solid var(--line);
+  padding:3px 9px; border-radius:99px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:38vw}
+.ichev{margin-left:auto; font-size:12px; color:var(--gold); font-weight:700; flex:0 0 auto}
+.info-panel{padding:4px 0 18px; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.info-panel[hidden]{display:none}
+@media (max-width:520px){ .info-panel{grid-template-columns:1fr} }
+.info-panel .fld.wide{grid-column:1 / -1}
+.infohint{grid-column:1 / -1; margin:0; font-size:13px; color:var(--muted)}
+
+/* ── tabs ───────────────────────────────── */
+.tabs{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line)}
+@supports not (background: color-mix(in srgb, red 90%, blue)){ .tabs{background:var(--paper)} }
+.tabs-inner{display:flex; gap:8px; overflow-x:auto; padding:10px 0; scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:9px 14px 9px 11px; border-radius:99px;
+  border:1px solid var(--line); background:var(--card); color:var(--muted); font:inherit; font-size:14.5px;
+  cursor:pointer; white-space:nowrap; min-height:44px}
+.tab .tn{width:24px; height:24px; border-radius:50%; background:var(--paper2); color:var(--brand-text);
+  display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px}
+.tab[aria-selected="true"]{background:var(--brand); border-color:var(--brand); color:var(--on-brand); font-weight:700}
+.tab[aria-selected="true"] .tn{background:rgba(255,255,255,.16); color:var(--on-brand)}
+.tab .tdot{width:6px; height:6px; border-radius:50%; background:var(--gold); display:none}
+.tab.alldone .tdot{display:inline-block}
+
+/* ── session ────────────────────────────── */
+.session{display:none; padding:22px 0 10px}
+.session.active{display:block}
+.hero{border:1px solid var(--line); background:var(--card); border-radius:20px; padding:20px 20px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.hero:before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(var(--gold), var(--brand))}
+.hero-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.badge{font-family:var(--serif); font-weight:800; font-size:15px; color:var(--gold); border:1px solid var(--gold-line);
+  border-radius:8px; padding:1px 9px; letter-spacing:.04em}
+.when{font-size:13.5px; color:var(--muted); letter-spacing:.02em}
+.hero h2{margin:10px 0 0; font-family:var(--serif); font-size:23px; line-height:1.32; font-weight:700}
+.goal{margin:12px 0 0; font-size:15.5px; color:var(--ink); background:var(--brand-soft); border-radius:10px; padding:9px 12px}
+.goal b{color:var(--brand-text); font-weight:800; margin-right:6px}
+.intro{margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.66}
+
+.vars{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; margin-top:14px; padding:14px;
+  border:1px dashed var(--gold-line); border-radius:14px; background:color-mix(in srgb, var(--gold-soft) 45%, transparent)}
+.vars .fld{flex:1 1 160px}
+.vars .vnote{flex:1 1 100%; margin:0; font-size:12.5px; color:var(--muted)}
+
+.stepper{list-style:none; display:flex; gap:0; margin:18px 0 4px; padding:0; position:relative}
+.stepper li{flex:1 1 0; min-width:0; position:relative}
+.stepper li:before{content:""; position:absolute; top:15px; left:0; right:0; height:2px; background:var(--line); z-index:0}
+.stepper li:first-child:before{left:50%}
+.stepper li:last-child:before{right:50%}
+.sbtn{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:5px; width:100%;
+  background:none; border:0; padding:0; cursor:pointer; font:inherit; color:var(--muted)}
+.sdot{width:32px; height:32px; border-radius:50%; background:var(--card); border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--muted)}
+.stxt{font-size:12px; letter-spacing:.02em; white-space:nowrap}
+.sbtn.done .sdot{background:var(--brand); border-color:var(--brand); color:var(--on-brand)}
+.sbtn.done .stxt{color:var(--brand-text); font-weight:700}
+.sbtn.current .sdot{border-color:var(--gold); color:var(--gold); box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 16%, transparent)}
+.sbtn.current .stxt{color:var(--gold); font-weight:700}
+
+.step{margin-top:18px; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:18px 18px 20px; box-shadow:var(--shadow); scroll-margin-top:80px}
+.step-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.snum{font-size:12px; letter-spacing:.14em; font-weight:800; color:var(--gold); flex:0 0 auto}
+.step h3{margin:0; font-family:var(--serif); font-size:19.5px; font-weight:700; line-height:1.35}
+
+.p{margin:14px 0 0; font-size:16.5px; line-height:1.72}
+.lead{margin:14px 0 0; font-size:17px; line-height:1.7; font-weight:700; color:var(--brand-text);
+  border-left:3px solid var(--gold); padding-left:12px}
+.list{margin:12px 0 0; padding-left:0; list-style:none}
+.list li{position:relative; padding-left:22px; margin:7px 0; font-size:16px; line-height:1.6}
+.list li:before{content:""; position:absolute; left:6px; top:.62em; width:7px; height:7px; border-radius:50%;
+  background:var(--gold); opacity:.75}
+
+.note{display:flex; gap:10px; margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:15px; line-height:1.62}
+.note.tip{background:var(--brand-soft); color:var(--ink)}
+.note.warn{background:var(--gold-soft); color:var(--ink)}
+.nicon{flex:0 0 auto; font-size:11px; font-weight:800; letter-spacing:.06em; padding:3px 7px; border-radius:6px;
+  height:24px; display:inline-flex; align-items:center}
+.note.tip .nicon{background:var(--brand); color:var(--on-brand)}
+.note.warn .nicon{background:var(--gold); color:#fff}
+
+.grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.gcard{border:1px solid var(--line); border-radius:12px; padding:12px 13px; background:var(--paper2)}
+.gnum{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%;
+  background:var(--brand); color:var(--on-brand); font-size:12px; font-weight:800}
+.gcard h4{margin:8px 0 2px; font-size:16px; font-weight:800}
+.gcard p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.55}
+
+.tablewrap{margin-top:14px; overflow-x:auto; border:1px solid var(--line); border-radius:12px}
+table{width:100%; border-collapse:collapse; font-size:15px}
+th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:var(--brand-soft); color:var(--brand-text); font-weight:800; font-size:13.5px; letter-spacing:.02em; white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tnote{margin:8px 0 0; font-size:13.5px; color:var(--muted)}
+
+/* prompt */
+.prompt{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--paper2); overflow:hidden}
+.phead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:11px 14px 0}
+.plabel{font-size:14px; font-weight:800; color:var(--brand-text)}
+.ptag{margin-left:auto; font-size:11.5px; font-weight:700; letter-spacing:.04em; color:var(--gold);
+  border:1px solid var(--gold-line); border-radius:99px; padding:2px 8px; background:var(--card)}
+.ptag.copyonly{color:var(--brand-text); border-color:var(--brand)}
+.ptext{margin:9px 14px 0; padding:0; font-family:var(--sans); font-size:16.5px; line-height:1.72;
+  white-space:pre-wrap; word-break:break-word; color:var(--ink)}
+.pnote{margin:9px 14px 0; font-size:13.5px; color:var(--muted); line-height:1.55}
+.prompt .copybtn{margin:12px 14px 14px; width:calc(100% - 28px)}
+.copybtn{border:0; border-radius:13px; background:var(--brand); color:var(--on-brand); font:inherit;
+  font-size:17px; font-weight:800; min-height:54px; padding:0 18px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px; letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent}
+.copybtn:active{transform:translateY(1px)}
+.copybtn.copied{background:#2c7a55; color:#fff}
+.copybtn .ci{font-size:18px}
+.copybtn.small{min-height:46px; font-size:15.5px; width:auto; padding:0 16px; margin:12px 14px 14px}
+
+/* check */
+.checkcard{margin-top:14px; border:1px solid var(--line); border-radius:14px; padding:14px 14px 8px; background:var(--card)}
+.checktitle{margin:0 0 4px; font-size:15px; font-weight:800; color:var(--brand-text)}
+.checks{display:flex; flex-direction:column}
+.checks label{display:flex; align-items:flex-start; gap:11px; padding:11px 2px; border-top:1px solid var(--line);
+  font-size:16px; line-height:1.5; cursor:pointer; min-height:48px}
+.checks label:first-child{border-top:0}
+.checks input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:24px; height:24px; margin:1px 0 0;
+  border:2px solid var(--line); border-radius:7px; background:var(--card); cursor:pointer; position:relative}
+.checks input:checked{background:var(--brand); border-color:var(--brand)}
+.checks input:checked:after{content:""; position:absolute; left:6px; top:2px; width:6px; height:12px;
+  border:solid var(--on-brand); border-width:0 2.5px 2.5px 0; transform:rotate(42deg)}
+.checks input:checked + span{color:var(--muted)}
+.donebtn{width:100%; margin-top:18px; min-height:54px; border-radius:14px; border:1.5px solid var(--brand);
+  background:transparent; color:var(--brand-text); font:inherit; font-size:17px; font-weight:800; cursor:pointer}
+.donebtn.done{background:var(--brand); color:var(--on-brand); border-color:var(--brand)}
+.donebtn.finish.done{background:var(--gold); border-color:var(--gold); color:#fff}
+@media (prefers-color-scheme: dark){ .donebtn.finish.done{color:#1b1206} }
+@media (prefers-color-scheme: dark){
+  .mark svg path:first-child{fill:#a9d8bd}
+  .mark svg path:last-child{fill:#e0a860}
+}
+
+/* fields */
+.fld{display:flex; flex-direction:column; gap:5px; min-width:0}
+.fld > span{font-size:12.5px; font-weight:700; color:var(--brand-text); letter-spacing:.03em}
+input[type=text], textarea, select{
+  width:100%; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink);
+  font:inherit; font-size:16px; padding:11px 12px; min-height:48px
+}
+textarea{resize:vertical; line-height:1.55}
+select{appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:34px}
+
+/* widgets */
+.widget{margin-top:14px}
+.wlabel{margin:0 0 10px; font-size:14px; font-weight:800; color:var(--brand-text)}
+.q3grid{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:640px){.q3grid{grid-template-columns:repeat(3,1fr)}}
+.q3 .out{margin:12px 0 0; padding:13px 14px; border-radius:12px; background:var(--brand-soft); font-family:var(--sans);
+  font-size:16.5px; line-height:1.7; white-space:pre-wrap; word-break:break-word; min-height:58px}
+.wrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+.wrow .copybtn{flex:1 1 200px; margin:0; width:auto}
+.ghostbtn{border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:12px;
+  font:inherit; font-size:15px; font-weight:700; min-height:54px; padding:0 16px; cursor:pointer}
+.recgrid{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:640px){.recgrid{grid-template-columns:1fr 1fr}}
+.rec .out{margin:12px 0 0; padding:13px 14px; border-radius:12px; background:var(--paper2); font-family:var(--sans);
+  font-size:15px; line-height:1.7; white-space:pre-wrap; word-break:break-word; border:1px dashed var(--line)}
+.rec .copybtn{margin-top:12px; width:100%}
+
+.t3grid{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:680px){.t3grid{grid-template-columns:repeat(3,1fr)}}
+.tcard{text-align:left; border:1.5px solid var(--line); background:var(--card); border-radius:14px; padding:13px 14px;
+  font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:5px; color:var(--ink)}
+.tcard .tname{font-size:16.5px; font-weight:800; font-family:var(--serif)}
+.tcard .tmeta{font-size:13px; color:var(--gold); font-weight:700}
+.tcard .tstruct{font-size:13px; color:var(--muted); line-height:1.5}
+.tcard.on{border-color:var(--brand); background:var(--brand-soft); box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 12%, transparent)}
+.t3note{margin:10px 0 0; font-size:13.5px; color:var(--muted)}
+.t3note b{color:var(--brand-text)}
+
+/* canvas */
+.cvw{border:1px solid var(--line); background:var(--card); border-radius:16px; padding:14px; box-shadow:var(--shadow)}
+.cv-controls{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cv-controls .wide{grid-column:1 / -1}
+@media (min-width:700px){.cv-controls{grid-template-columns:repeat(3,1fr)}}
+.cv-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px}
+.rowlab{font-size:12.5px; font-weight:800; color:var(--brand-text); letter-spacing:.04em; flex:0 0 auto}
+.chips{display:flex; gap:7px; flex-wrap:wrap; min-width:0}
+.chip{border:1px solid var(--line); background:var(--paper2); color:var(--muted); border-radius:99px; font:inherit;
+  font-size:14px; font-weight:700; padding:8px 13px; min-height:40px; cursor:pointer; display:inline-flex; align-items:center; gap:7px}
+.chip.on{background:var(--brand); border-color:var(--brand); color:var(--on-brand)}
+.chip .sw{width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.18); flex:0 0 auto}
+.filebtn{display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--paper2);
+  color:var(--brand-text); border-radius:12px; font-size:15px; font-weight:700; min-height:44px; padding:0 14px; cursor:pointer}
+.cvspec{margin-left:auto; font-size:12.5px; color:var(--muted)}
+.cv-stage{margin-top:14px; padding:10px; border-radius:12px; background:
+  linear-gradient(45deg, var(--paper2) 25%, transparent 25%) 0 0/16px 16px,
+  linear-gradient(-45deg, var(--paper2) 25%, transparent 25%) 0 8px/16px 16px,
+  var(--paper); display:flex; align-items:center; justify-content:center; min-height:120px}
+.cv-stage canvas{display:block; max-width:100%; max-height:min(58vh,520px); width:auto; height:auto;
+  background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.cvw > .copybtn{margin-top:14px; width:100%}
+.cvw .pnote{margin:10px 0 0}
+.cv-stage.zoom2{justify-content:flex-start; align-items:flex-start; overflow:auto; max-height:min(70vh,640px)}
+.cv-stage.zoom2 canvas{width:250%; max-width:none; max-height:none; box-shadow:none}
+.cvzoom-note{margin:8px 0 0; font-size:12.5px; color:var(--muted)}
+
+/* manual copy fallback */
+.manual{position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(10,16,12,.62); z-index:95;
+  display:flex; align-items:center; justify-content:center; padding:18px}
+.manual-in{background:var(--card); border-radius:16px; padding:16px; width:100%; max-width:560px; box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.manual-t{margin:0 0 10px; font-size:14px; font-weight:800; color:var(--brand-text)}
+.manual-p{margin:0; max-height:52vh; overflow:auto; background:var(--paper2); border:1px solid var(--line);
+  border-radius:10px; padding:12px; font-family:var(--sans); font-size:15px; line-height:1.65;
+  white-space:pre-wrap; word-break:break-word; -webkit-user-select:text; user-select:text}
+.manual .copybtn{width:100%; margin-top:12px}
+
+/* footer */
+footer{margin-top:34px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px}
+.fnote{margin:0 0 10px}
+.fnote code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; background:var(--paper2);
+  border:1px solid var(--line); border-radius:5px; padding:1px 6px}
+footer details{border-top:1px dashed var(--line); padding-top:10px; margin-top:10px}
+footer summary{cursor:pointer; font-weight:700; color:var(--brand-text); font-size:14px}
+footer details p{margin:8px 0 0; font-size:13.5px; line-height:1.65}
+.fver{margin:16px 0 0; font-size:12px; letter-spacing:.04em; opacity:.8}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px);
+  background:var(--brand); color:var(--on-brand); font-size:15px; font-weight:700; padding:12px 18px; border-radius:99px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  z-index:90; max-width:calc(100vw - 32px); text-align:center}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (min-width:860px){
+  .wrap{max-width:980px}
+  h1{font-size:34px}
+  .hero h2{font-size:27px}
+  .step h3{font-size:21px}
+  .ptext{font-size:17px}
+  .intro{font-size:15.5px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-5.2 0-9.4-2.6-11.6-6.2 2.9-.5 5.6.2 7.7 1.9C10 18.9 9 14.9 10.9 11c1.9 3.9 2.9 7.9 4.1 11.8h2c1.2-3.9 2.2-7.9 4.1-11.8C23 14.9 22 18.9 20 22.7c2.1-1.7 4.8-2.4 7.7-1.9C25.4 24.4 21.2 27 16 27Z" fill="#1f4d3a"/><path d="M16 3c2.3 3.4 3.4 6.6 3.4 9.4 0 2.1-1.5 3.6-3.4 3.6s-3.4-1.5-3.4-3.6C12.6 9.6 13.7 6.4 16 3Z" fill="#b45309"/></svg>
+    </div>
+    <div class="titles">
+      <p class="eyebrow">승려연수 · 6강 15시간 실습</p>
+      <h1>전법에 바로 쓰는 AI 사용 설명서</h1>
+      <p class="sub" id="sitesub">승려연수 실습 사이트 — 프롬프트는 눌러서 복사, 글자는 여기서 얹습니다.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <span class="plabel">실습 진행</span>
+      <span class="pnum"><b id="pnow">0</b> / <span id="ptot">30</span></span>
+      <span class="pbar"><i id="pfill"></i></span>
+    </div>
+  </div>
+  <div class="wrap"><hr class="headrule"></div>
+</header>
+
+<div class="infobar">
+  <div class="wrap">
+    <button class="info-toggle" id="infoToggle" aria-expanded="false" aria-controls="infoPanel">
+      <span class="ititle">우리 절 정보</span>
+      <span class="ichips" id="ichips"></span>
+      <span class="ichev" id="ichev">고치기 ▾</span>
+    </button>
+    <div class="info-panel" id="infoPanel" hidden>
+      <label class="fld"><span>사찰명</span><input type="text" data-f="temple" autocomplete="off"></label>
+      <label class="fld"><span>행사명</span><input type="text" data-f="event" autocomplete="off"></label>
+      <label class="fld"><span>일시</span><input type="text" data-f="when" autocomplete="off"></label>
+      <label class="fld"><span>장소</span><input type="text" data-f="where" autocomplete="off"></label>
+      <label class="fld wide"><span>문의</span><input type="text" data-f="contact" autocomplete="off"></label>
+      <p class="infohint">여기에 한 번 적으면 1~6강의 모든 프롬프트와 현수막 시안에 그대로 들어갑니다. 비우면 예시(○○사)로 채워집니다.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="강 선택">
+  <div class="wrap tabs-inner" id="tabs" role="tablist"></div>
+</nav>
+
+<main id="main" class="wrap">
+  <div id="sessions"></div>
+  <footer>
+    <p class="fnote">수업 데이터는 <code>data/lessons.json</code> 한 파일입니다. 서버도 비용도 없이, 여러 스님이 동시에 열어도 멈추지 않습니다.</p>
+    <details>
+      <summary>이 사이트는 어떻게 만들었나요</summary>
+      <p>정적 HTML 한 장(<code>index.html</code>)과 데이터 파일(<code>data/lessons.json</code>)로 되어 있습니다. 프롬프트 문장과 차시 구성은 데이터 파일만 고치면 바뀌고, 글자를 얹는 현수막·포스터 화면은 스님의 폰 안에서 그려집니다. 그래서 인터넷이 느려도, 80명이 동시에 열어도 같은 화면이 나옵니다.</p>
+      <p>인쇄용 파일은 이 화면에서 PNG로 저장합니다. 포스터·입간판은 인쇄소에서 300dpi PDF로 한 번 더 받는 것이 가장 깔끔합니다.</p>
+    </details>
+    <p class="fver" id="fver">v1.0</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="data-fallback">{"site":{"title":"전법에 바로 쓰는 AI 사용 설명서","subtitle":"승려연수 · 6강 15시간 실습 사이트","note":"승려연수 실습 사이트입니다. 프롬프트는 눌러서 복사하고, 그림·현수막의 글자는 이 화면에서 얹습니다.","version":"v1.0","data":"data/lessons.json"},"fields":[{"id":"temple","label":"사찰명","def":"○○사","placeholder":"예: 봉은사"},{"id":"event","label":"행사명","def":"초파일 봉축 법회","placeholder":"예: 초파일 봉축 법회"},{"id":"when","label":"일시","def":"5월 13일(목) 오전 10시","placeholder":"예: 5월 13일(목) 오전 10시"},{"id":"where","label":"장소","def":"대웅전","placeholder":"예: 대웅전"},{"id":"contact","label":"문의","def":"종무소","placeholder":"예: 종무소 02-000-0000"}],"sessions":[{"id":"s1","num":"1강","title":"AI 필수 이론 & 사실검증","day":"1일차","time":"14:00–17:00","hours":"3시간","goal":"사실 검증까지 마친 자료 1건","intro":"AI는 모르는 것을 그럴듯하게 지어냅니다. 오늘은 잘 묻고, 확인하고, 안전하게 쓰는 법을 익혀 검증 기록지 한 장을 완성합니다.","steps":[{"label":"준비","name":"앱 열고 안전 설정부터","blocks":[{"type":"p","text":"오늘 쓸 앱은 챗GPT 또는 제미나이 하나입니다. 이미 쓰시는 것을 그대로 쓰시면 됩니다."},{"type":"grid","items":[{"n":"1","title":"앱 열기","body":"챗GPT 또는 제미나이를 실행하고 로그인합니다."},{"n":"2","title":"모델 개선 끄기","body":"설정 → 데이터 제어 → ‘모델 개선’을 끕니다. 회색이면 꺼진 것입니다."},{"n":"3","title":"새 대화 하나","body":"오늘 실습은 새 대화 하나에서 이어서 합니다."}]},{"type":"note","tone":"tip","text":"설정 이름은 앱 버전에 따라 조금 다릅니다. ‘데이터 제어’ 또는 ‘데이터 및 개인정보’를 찾으세요. 끄면 앞으로의 대화부터 적용됩니다."},{"type":"check","title":"준비 확인","items":["챗GPT 또는 제미나이에 로그인했다","설정에서 모델 개선을 껐다","새 대화를 하나 열어 두었다"]}]},{"label":"1단계","name":"세 칸으로 묻기","blocks":[{"type":"p","text":"AI가 엉뚱한 답을 하는 이유는 대부분 질문이 짧아서입니다. 질문 3단 공식 — [역할] [대상] [형식], 세 칸만 채우면 결과가 확 달라집니다."},{"type":"widget","kind":"question3"},{"type":"prompt","label":"바로 쓰는 프롬프트 · 안내 문자","tag":"챗GPT · 제미나이","text":"너는 {temple} 종무소 사무장이야. {when} {where}에서 열리는 ‘{event}’ 안내 문자를 60~70대 신도님께 보낼 거야. 3문장, 정중한 말투, 이모지 없이. 끝에 ‘문의: {contact}’를 넣어 줘.","note":"사찰명·일시·장소를 우리 절 것으로 바꾸면 그대로 보낼 수 있는 문장이 됩니다."},{"type":"note","tone":"tip","text":"못 알아들으면 “다시, 천천히 말해 줘”. 한 번에 한 가지만 부탁하세요. 두 칸만 채우셔도 충분합니다."}]},{"label":"2단계","name":"초안 받고 다듬기","blocks":[{"type":"p","text":"AI가 쓴 것은 초안입니다. 그대로 보내지 않고, 우리 절 사정에 맞게 고쳐 씁니다."},{"type":"prompt","label":"공문·안내문에서 할 일만 뽑기","tag":"챗GPT · 제미나이","text":"아래 공문에서 우리가 할 일, 내야 할 서류, 마감일만 뽑아 세 줄로 정리해 줘. 공문에 없는 내용은 쓰지 말고, 확인이 필요한 부분은 ‘확인 필요’라고 표시해 줘.\n\n[여기에 공문을 붙여넣습니다]","note":"붙여넣기 전에 신도 이름·연락처·금액이 없는지 3초만 확인하세요."},{"type":"prompt","label":"70대 어르신이 읽는 말로","tag":"챗GPT · 제미나이","text":"아래 글을 70대 어르신이 한 번에 알아들을 수 있게 고쳐 줘. 뜻은 바꾸지 말고, 어려운 한자말은 풀어 써 줘. 문장은 짧게.\n\n[여기에 글을 붙여넣습니다]","note":"게시판·안내문·문자에 두루 씁니다."},{"type":"prompt","label":"마음에 안 들 때 한 마디","tag":"챗GPT · 제미나이","text":"같은 내용을 더 짧고 정중하게, 3문장으로 다시 써 줘. 날짜와 장소는 그대로 두고, 없는 내용은 넣지 마.","note":"고칠 때는 한 번에 한 가지만 부탁합니다."},{"type":"note","tone":"warn","text":"AI는 잘 고치면서 없는 것도 지어냅니다. 날짜·장소·연락처는 원본과 나란히 놓고 꼭 대조하세요."}]},{"label":"3단계","name":"사실 확인 3단계","blocks":[{"type":"p","text":"AI에게 “네가 맞아?”라고 다시 묻는 것은 확인이 아닙니다. 같은 AI는 같은 그럴듯한 답을 다시 냅니다."},{"type":"grid","items":[{"n":"1","title":"원전에서 찾기","body":"경전 원문 · 종단 공식 자료 · 규정집"},{"n":"2","title":"검색으로 두 곳","body":"같은 내용이 두 곳 이상인지. 한 곳뿐이면 ‘미확인’입니다."},{"n":"3","title":"사람에게 확인","body":"스님 · 전문가 · 담당자"}]},{"type":"prompt","label":"확인할 문장 골라내기","tag":"챗GPT · 제미나이","text":"아래 글에서 사실 확인이 필요한 문장을 모두 골라 표로 정리해 줘. 열은 ①문장 ②확인할 곳(경전·공식 자료·규정집) ③검색어 ④확인 결과. 네가 확인하지 못한 것은 ‘미확인’이라고 적어 줘. 근거를 모르면 지어내지 마.\n\n[여기에 확인할 글을 붙여넣습니다]","note":"AI가 골라 준 목록으로 ‘무엇을 확인할지’만 정합니다. 확인은 내가 합니다."},{"type":"widget","kind":"record"},{"type":"note","tone":"tip","text":"확인하지 못한 문장은 ‘아직 모르는 것’입니다. 모르는 채로 쓰지 않는 것이 가장 안전합니다."}]},{"label":"완성 체크","name":"안전하게 쓰기 — 오늘의 마지막 점검","blocks":[{"type":"p","text":"자료를 다듬었으면, 내보내기 전에 이 두 가지만 확인합니다."},{"type":"check","title":"개인정보 3초 점검","items":["신도 이름·연락처·주민번호를 넣지 않았다","후원금·회비·기부 내역을 넣지 않았다","상담·건강·질병 기록을 넣지 않았다","절 이름·주소는 꼭 필요할 때만 넣었다"]},{"type":"check","title":"저작권·초상권","items":["남의 사진·그림을 그대로 쓰지 않았다","신도 얼굴 사진은 동의를 받고 썼다","AI로 만든 이미지임을 필요할 때 밝힌다"]},{"type":"p","text":"이름·번호·금액이 보이면 지우고, ‘김○○ 신도’, ‘010-0000-0000’, ‘약 O백만 원’처럼 바꿔서 물으세요. 한 번 붙여넣은 것은 되돌릴 수 없습니다."},{"type":"note","tone":"tip","text":"오늘의 완성물은 ‘검증 기록지 1장’입니다. 기록지에 확인한 곳을 적어 두면, 나중에 누가 물어도 바로 답할 수 있습니다."}]}]},{"id":"s2","num":"2강","title":"AI를 활용한 이미지·스티커·서류봉투","day":"1일차","time":"19:00–21:00","hours":"2시간","goal":"불교 이미지·사진 세트 (연꽃 · 캐릭터 · 스티커 · 봉투)","intro":"그림·스티커·봉투는 모두 프롬프트 한 줄에서 나옵니다. 오늘 쓰는 앱은 챗GPT와 제미나이, 두 가지뿐입니다.","vars":[{"id":"season","label":"계절·절기","type":"select","options":["봄","여름","가을","겨울","초파일","동지"],"def":"봄"},{"id":"mood","label":"분위기","type":"select","options":["따뜻한","단정한","맑은","고요한"],"def":"따뜻한"}],"steps":[{"label":"준비","name":"이미지 만들기 화면 열기","blocks":[{"type":"p","text":"챗GPT 또는 제미나이에서 이미지를 만드는 화면을 엽니다. 스님은 둘 중 이미 쓰시는 앱 하나만 쓰시면 됩니다."},{"type":"grid","items":[{"n":"1","title":"새 대화","body":"오늘 그림은 새 대화 하나에서 이어서 만듭니다."},{"n":"2","title":"이미지 만들기","body":"메시지 창의 이미지 만들기 버튼을 찾습니다."},{"n":"3","title":"사진은 ＋","body":"가진 사진을 고칠 때는 ＋(사진) 버튼으로 올립니다."}]},{"type":"note","tone":"warn","text":"모든 프롬프트 끝에 ‘글자는 넣지 마’가 붙습니다. AI가 쓴 한글은 자주 틀리기 때문에, 글자는 다음 강의 PPT나 이 사이트에서 얹습니다."},{"type":"check","title":"준비 확인","items":["이미지를 만들 수 있는 화면을 열었다","새 대화를 하나 시작했다","저장할 폴더를 하나 만들었다"]}]},{"label":"1단계","name":"그림 한 장 — 연꽃","blocks":[{"type":"lead","text":"그림 프롬프트는 네 칸이면 됩니다. ① 무엇을 ② 어떤 화풍 ③ 배경·여백 ④ 글자는 넣지 마"},{"type":"prompt","label":"프롬프트 ① · 연꽃 한 송이","tag":"챗GPT · 제미나이","text":"오늘은 {season}. 연못 위에 핀 연꽃 한 송이를 {mood} 분위기의 수채화로 그려 줘. 배경은 한지처럼 크림색. 오른쪽은 글자를 넣을 수 있게 비워 줘. 글자는 넣지 마.","note":"위쪽 ‘계절·절기’와 ‘분위기’를 바꾸면 문장이 바로 바뀝니다."},{"type":"prompt","label":"프롬프트 ② · 흐린 사진 살리기","tag":"챗GPT · 제미나이","text":"이 사진의 흐림과 바랜 색을 살려 줘. 건물과 나무 모양은 그대로 두고, 원본에 없는 것은 넣지 마.","note":"사진은 채팅창의 ＋(사진) 버튼으로 올립니다. 고친 사진은 원본에 덮어쓰지 말고 다른 이름으로 저장하세요."},{"type":"prompt","label":"프롬프트 ③ · 배경만 바꾸기","tag":"챗GPT · 제미나이","text":"이 사람은 그대로 두고, 배경만 우리 절 마당으로 바꿔 줘. 아침 햇살, 배경은 흐리게. 얼굴은 바꾸지 마.","note":"‘그대로 두고’와 ‘배경만’이 없으면 AI가 얼굴까지 새로 그립니다. 신도 얼굴 사진은 동의를 받은 것만 쓰세요."},{"type":"note","tone":"tip","text":"마음에 안 들면 “더 밝게”, “꽃을 크게”, “여백을 더 넓게” — 한 번에 하나만 부탁하세요. 바꾼 문장은 적어 두시면 다음에 그대로 씁니다."}]},{"label":"2단계","name":"우리 절 캐릭터","blocks":[{"type":"p","text":"오늘 만드는 스티커와 봉투가 모두 이 한 명에서 시작합니다. 배경이 단색이어야 오려 쓸 때 깔끔하고, 굵은 외곽선이어야 작게 인쇄해도 형태가 살아 있습니다."},{"type":"prompt","label":"프롬프트 ④ · 동자승 캐릭터","tag":"챗GPT · 제미나이","text":"귀여운 동자승 캐릭터를 그려 줘. 회색 승복, 합장하고 웃는 얼굴, 굵은 외곽선의 플랫 일러스트, 배경은 크림색 단색, {mood} 표정. 글자는 넣지 마.","note":"우리 절 특징은 한 가지만 넣으세요 — 옷 색, 염주, 머리 모양 중 하나."},{"type":"prompt","label":"프롬프트 ⑤ · 표정 세트","tag":"챗GPT · 제미나이","text":"이 캐릭터는 그대로 두고, 표정과 동작만 바꿔 세 장을 만들어 줘 — ① 합장(인사) ② 손 흔들기(환영) ③ 책 읽기(독서 모임). 얼굴과 옷은 바꾸지 마. 글자는 넣지 마.","note":"새 대화를 열지 말고 같은 대화에서 이어 물으세요. 새 대화를 열면 캐릭터를 잊습니다."},{"type":"note","tone":"warn","text":"얼굴이 달라지면 기준 그림을 다시 올리고 “이 캐릭터 그대로, 표정만”이라고 하세요. 마음에 드는 한 장은 ‘우리절_캐릭터’로 저장합니다."}]},{"label":"3단계","name":"스티커 시트와 서류봉투","blocks":[{"type":"prompt","label":"프롬프트 ⑥ · A4 스티커 시트","tag":"챗GPT · 제미나이","text":"이 캐릭터로 A4 스티커 시트를 만들어 줘. 원형 6칸, 2줄 3칸, 칸마다 다른 동작 — 합장, 손 흔들기, 책 읽기, 연꽃, 빗자루질, 가부좌. 점선 테두리, 칸 안에. 글자는 넣지 마.","note":"점선 테두리가 있으면 오려 쓸 자리가 보입니다. 캐릭터가 칸 밖으로 나가면 오릴 때 잘리니 ‘칸 안에’를 꼭 넣으세요."},{"type":"prompt","label":"프롬프트 ⑦ · 스티커에 짧은 글자","tag":"챗GPT · 제미나이","text":"같은 시트를 2×2로 줄이고, 스티커마다 초록 라벨을 붙여 ‘평안·감사·정진·함께’를 넣어 줘. 다른 글자는 넣지 마.","note":"두세 글자는 넣어 줍니다. 넣은 글자는 200%로 확대해 읽어 보세요. 틀렸으면 “‘평안’이라는 글자만 정확히 다시 넣어 줘”라고 그 글자만 집어 시킵니다."},{"type":"prompt","label":"프롬프트 ⑧ · 우리 절 서류봉투","tag":"챗GPT · 제미나이","text":"{temple} 서류봉투 시안을 만들어 줘. 대봉투, 가로 330 세로 245mm, 크림색 종이. 왼쪽 위에 연꽃 로고와 ‘{temple}’, 아래에 주소와 전화번호. 여백을 넉넉히. 글자는 정확히, 틀리면 그 글자만 다시 넣어 줘.","note":"크기는 mm로 말하고, 로고 → 이름 → 주소 순서로 조금씩 시킵니다. ‘○○사’는 예시 자리입니다."},{"type":"prompt","label":"보너스 · 카카오톡 이모티콘처럼","tag":"챗GPT · 제미나이","text":"이 캐릭터로 카카오톡에서 쓰는 큰 이모티콘처럼 360×360 정사각형 그림을 만들어 줘. 배경은 투명, 표정 하나, 굵은 외곽선. 글자는 넣지 마.","note":"카카오 이모티콘 출품은 따로 심사가 필요합니다. 여기서는 신도님께 보내는 큰 스티커로 씁니다."},{"type":"prompt","label":"인쇄소에 보낼 봉투 주문 문자","tag":"그대로 복사","text":"안녕하세요, {temple}입니다. 서류봉투 100매를 주문하려 합니다. ① 대봉투 330×245mm ② 백색 모조지 120g ③ 시안은 첨부한 PNG 그대로. 납기 ○월 ○일까지 가능할까요?","note":"규격·종이·수량 세 가지만 정해 가면 상담이 5분에 끝납니다."},{"type":"note","tone":"tip","text":"서류봉투는 우리 절 이름이 세상으로 나가는 그릇입니다. 대봉투는 A4 안내문을 접지 않고 넣고, 처음 주문은 100매면 1~2년 씁니다."}]},{"label":"완성 체크","name":"오늘 만든 네 장","blocks":[{"type":"check","title":"저장 확인","items":["연꽃 그림 1장을 저장했다","우리 절 캐릭터 1장을 저장했다","스티커 시트 1장을 저장했다","서류봉투 시안 1장을 저장했다"]},{"type":"check","title":"품질 확인","items":["그림에 엉뚱한 글자가 섞이지 않았다","넣은 한글은 200%로 확대해 읽어 봤다","원본 사진은 덮어쓰지 않았다","파일 이름에 날짜를 붙였다"]},{"type":"note","tone":"tip","text":"오늘 만든 그림은 3강 PPT, 4강 현수막·포스터, 5강 굿즈에서 그대로 다시 씁니다. 한 폴더에 모아 두세요."}]}]},{"id":"s3","num":"3강","title":"AI를 활용한 PPT 법문자료","day":"2일차","time":"09:00–12:00","hours":"3시간","goal":"어린이법회·선명상·불교대학용 PPT 1종","intro":"대상이 달라지면 같은 법문도 구성과 말투가 달라집니다. 대상 카드를 고르면 그에 맞는 개요·대본 프롬프트로 바뀝니다.","vars":[{"id":"topic","label":"법문 주제","type":"text","def":"부처님 오신 날의 뜻","placeholder":"예: 부처님 오신 날의 뜻"}],"targets":[{"id":"kids","name":"어린이법회","audience":"초등 1~3학년 20명","minutes":"20분","slides":"8장","tone":"짧은 문장, 그림과 질문으로 시작","structure":"표지 → 오늘의 이야기 → 세 가지 약속 → 동자승 캐릭터 → 함께 외워요 → 부모님께 → 마무리 인사"},{"id":"seon","name":"선명상","audience":"성인 신도 20~30명","minutes":"30분","slides":"10장","tone":"차분한 존댓말, 호흡과 함께","structure":"표지 → 오늘의 마음 → 호흡 3분 → 경전 한 구절 → 알아차림 → 걷기 명상 → 일상에서 → 마무리"},{"id":"college","name":"불교대학","audience":"불교대학 재학생","minutes":"40분","slides":"12장","tone":"정확한 용어, 근거 제시","structure":"표지 → 학습목표 → 핵심 용어 → 경전 근거 → 사례 → 비교 → 생각해 볼 질문 → 과제 → 정리"}],"steps":[{"label":"준비","name":"누구에게, 몇 장인지 정하기","blocks":[{"type":"p","text":"PPT를 만들기 전에 딱 두 가지만 정합니다. 누구에게 말하는가, 몇 장인가. 이 두 가지가 정해지면 나머지는 AI가 초안을 만들어 줍니다."},{"type":"widget","kind":"target3"},{"type":"note","tone":"tip","text":"대상 카드를 누르면 아래 단계의 프롬프트가 그 대상에 맞게 바뀝니다. 주제는 위 ‘법문 주제’ 칸에 적어 주세요."}]},{"label":"1단계","name":"개요 뽑기","blocks":[{"type":"prompt","label":"프롬프트 ① · PPT 개요","tag":"챗GPT · 제미나이","text":"너는 {temple} 포교 담당자야. {t.audience}에게 {t.minutes} 동안 할 ‘{topic}’ 법문 PPT {t.slides} 개요를 만들어 줘. 구성은 {t.structure}. 장마다 ①제목 ②핵심 한 줄 ③넣을 그림 설명으로 정리하고, 화면에 쓸 글자는 한 장에 20자 이내로 짧게. 말투는 {t.tone}. 어려운 한자말은 쓰지 마.","note":"먼저 개요만 받고, 마음에 들면 다음 단계로 넘어갑니다. 한 번에 다 시키면 고치기 어렵습니다."},{"type":"note","tone":"tip","text":"개요가 마음에 안 들면 “어린이 눈높이로 더 쉽게”, “장수를 10장으로 줄여 줘”처럼 한 번에 하나만 부탁하세요."}]},{"label":"2단계","name":"대본과 근거","blocks":[{"type":"prompt","label":"프롬프트 ② · 장마다 말씀 대본","tag":"챗GPT · 제미나이","text":"이 개요로 장마다 1분 분량의 말씀 대본을 써 줘. 문장은 짧게, 존댓말로. 첫 장은 인사와 오늘 배울 것 한 가지로 시작하고, 마지막 장은 오늘의 한 문장으로 맺어 줘.","note":"대본은 슬라이드에 넣지 말고 발표자 노트에 넣습니다. 화면은 짧게, 말은 충분히."},{"type":"prompt","label":"프롬프트 ③ · 경전 구절과 출처","tag":"챗GPT · 제미나이","text":"이 법문에 넣을 경전 구절을 3개 찾아 줘. 출처(경전명·품·쪽수)를 함께 적고, 확실하지 않으면 ‘미확인’이라고 표시해 줘. 없는 구절을 만들지 마.","note":"AI는 없는 구절도 만듭니다. 반드시 원전에서 찾아 쪽수까지 확인하세요. 1강의 확인 3단계 그대로입니다."},{"type":"note","tone":"warn","text":"출처가 ‘미확인’인 구절은 법문에 넣지 마세요. 확인한 구절만 남기고, 나머지는 빼는 것이 안전합니다."}]},{"label":"3단계","name":"슬라이드에 옮기기","blocks":[{"type":"p","text":"화면 공유로 띄우면 글씨가 작으면 아무도 못 읽습니다. 법당 뒤쪽에서도 읽히도록 큰 글자로 맞춥니다."},{"type":"table","head":["자리","크기","한 장에"],"rows":[["제목","32~38pt","20자 이내"],["소제목","22~24pt","한 줄"],["본문","18~22pt (최소 18pt)","3줄 이내"],["보조·라벨","14~17pt","짧게"]],"note":"제목은 32pt 아래로 내려가지 않게 하세요."},{"type":"prompt","label":"프롬프트 ④ · 문장 줄이기","tag":"챗GPT · 제미나이","text":"이 슬라이드 문장을 한 장에 20자 이내로 줄여 줘. 뜻은 유지하고, 말로 할 부분은 대본 쪽으로 옮겨 줘. 줄인 문장과 옮긴 부분을 나눠서 보여 줘.","note":"긴 문장을 지우는 것이 아니라, 말할 부분과 보일 부분을 나누는 작업입니다."},{"type":"prompt","label":"프롬프트 ⑤ · 그림 자리 잡기","tag":"챗GPT · 제미나이","text":"장마다 넣을 그림을 한 줄로 설명해 줘. 2강에서 만든 연꽃 그림과 동자승 캐릭터를 쓸 수 있는 장을 표시하고, 그림이 없어도 되는 장은 ‘글만’이라고 적어 줘.","note":"2강에서 만든 그림을 그대로 쓰면 PPT가 우리 절 것으로 보입니다."}]},{"label":"완성 체크","name":"PPT 한 벌 완성","blocks":[{"type":"check","title":"완성 확인","items":["대상과 장수를 정했다","개요를 받아 우리 절 사정에 맞게 고쳤다","장마다 1분 분량 대본을 받았다","경전 구절 출처를 원전에서 확인했다","화면 글자를 20자 이내로 줄였다","큰 화면에서 글씨 크기를 눈으로 확인했다"]},{"type":"note","tone":"tip","text":"완성한 PPT는 다음 강의 포스터·현수막과 같은 색으로 맞추면 한 해 법회 자료가 통일됩니다. 2강에서 고른 분위기를 그대로 쓰세요."}]}]},{"id":"s4","num":"4강","title":"현수막·포스터·입간판 등 인쇄물","day":"2일차","time":"14:00–17:00","hours":"3시간","goal":"포스터·현수막·입간판 각 1종","intro":"AI는 배경 그림을 잘 만들지만 한글 긴 글자는 자주 틀립니다. 그래서 이 강에서는 그림은 AI로, 글자는 이 화면에서 얹어 바로 PNG로 저장합니다.","steps":[{"label":"준비","name":"규격부터 정하기","blocks":[{"type":"p","text":"인쇄물은 규격이 반입니다. 만들기 전에 어디에 붙일지 정하고, 그 크기를 먼저 정합니다."},{"type":"table","head":["인쇄물","규격","읽는 자리"],"rows":[["현수막","500×90cm (50:9 가로)","길에서 3초에 읽힘"],["포스터","A2 420×594mm (세로)","가까이서 읽는 글"],["입간판","60×160cm (세로)","눈높이에 제목"]],"note":"현수막은 이 사이트의 PNG를 그대로 인쇄해도 됩니다. 포스터·입간판은 재단 여백 3mm를 두고, 인쇄소에서 300dpi PDF로 한 번 더 받으세요."},{"type":"check","title":"규격 확인","items":["어디에 붙일지 정했다","규격을 정했다 (현수막 500×90 / A2 / 입간판 60×160)","인쇄할 곳(업체·문구점·학교)을 정했다"]}]},{"label":"1단계","name":"배경 그림 만들기","blocks":[{"type":"p","text":"먼저 넣을 문구를 정하고, 그다음 배경 그림을 만듭니다. 그림에는 글자를 넣지 않습니다."},{"type":"prompt","label":"프롬프트 ① · 포스터 문구 세 가지 톤","tag":"챗GPT · 제미나이","text":"너는 사찰 포교 담당자야. {when}, {where}에서 열리는 ‘{event}’ 홍보 문구를 만들어 줘. 제목 8자 이내 1개, 부제 20자 이내 1개, 안내 3줄(일시·장소·문의). 같은 내용을 세 가지 톤으로 각각 — 따뜻한 · 젊은 · 단정한. 어려운 한자말은 쓰지 마.","note":"현수막은 3초 안에 읽혀야 하니 ‘단정한’ 쪽이 가장 안전합니다."},{"type":"prompt","label":"프롬프트 ② · 조계종 봉축 포스터 스타일","tag":"챗GPT · 제미나이","text":"첨부한 봉축 포스터와 같은 분위기로 ‘{event}’ 포스터를 만들어 줘. ① 연꽃 위 가부좌한 부처님, 좌우로 연등 ② 한지 베이지 바탕, 파스텔 ③ 위쪽 1/3은 글자 자리로 비워 ④ A3 세로 ⑤ 글자·서명·워터마크 금지","note":"조계종 공식 봉축 포스터를 첨부하고 ‘같은 분위기로’라고 하면 됩니다. 첨부 없이 말로만 하면 분위기가 매년 달라집니다."},{"type":"prompt","label":"프롬프트 ③ · 단체사진을 현수막 배경으로","tag":"챗GPT · 제미나이","text":"이 단체사진을 50:9 현수막 배경으로 만들어 줘. 사람은 그대로 두고 위쪽 1/3을 하늘로 넓게 비워 줘. 없는 사람을 넣지 말고 얼굴을 바꾸지 마.","note":"현수막 아랫변을 사람 머리 바로 위에 맞추면 사진과 글자가 한 장처럼 보입니다."},{"type":"prompt","label":"프롬프트 ④ · 입간판 배경","tag":"챗GPT · 제미나이","text":"입간판 세로 배경을 만들어 줘. 크림색 한지 바탕, 아래쪽에 은은한 연꽃과 먹그림 산, 위쪽 1/2은 제목 자리로 비워 줘. 글자는 넣지 마. 차분하고 단정하게.","note":"입간판은 눈높이(약 150cm)에 제목이 오게 만듭니다."},{"type":"note","tone":"warn","text":"AI가 넣은 한글은 확대하면 틀린 글자가 보입니다. 배경 그림에는 글자를 넣지 말고, 글자는 다음 단계에서 이 화면으로 얹으세요."}]},{"label":"2단계","name":"글자 얹기 — 여기서 바로","blocks":[{"type":"p","text":"아래에서 사찰명·행사명·일시·장소를 적고, 규격과 색을 고르면 바로 시안이 만들어집니다. AI로 만든 배경 사진을 올리면 그 위에 글자가 얹힙니다."},{"type":"widget","kind":"canvas"},{"type":"note","tone":"tip","text":"현수막은 이 PNG 그대로 인쇄해도 됩니다. 포스터와 입간판은 인쇄소에서 300dpi PDF로 한 번 더 받으세요. 글자 모양은 이 화면 그대로입니다."}]},{"label":"3단계","name":"인쇄 전 마지막 점검","blocks":[{"type":"check","title":"인쇄 전 5체크","items":["규격이 실제 크기인가 (현수막 500×90cm)","해상도 300dpi인가 (포스터·입간판)","재단 여백 3mm를 넣었나","글자를 200% 확대해 틀린 글자가 없나","업체에 PDF와 PNG를 함께 보냈나"]},{"type":"prompt","label":"인쇄소에 보낼 문자 (AI 없이 그대로)","tag":"그대로 복사","text":"안녕하세요, {temple}입니다. ‘{event}’ 현수막 1장을 주문하려 합니다. ① 규격 500×90cm ② 시안은 첨부한 PNG 그대로 ③ 납기 ○월 ○일까지. 가능하시면 견적과 함께 회신 부탁드립니다.","note":"인쇄소는 시안이 있으면 “이 색으로, 이 자리에” 한마디면 끝납니다. 인쇄 전에 고치니 종이 낭비가 0입니다."},{"type":"note","tone":"tip","text":"빔 현수막 — 인쇄 없이 법당 벽에 띄우려면 같은 PNG를 검정 슬라이드에 꽉 채우고, 현수막 아랫변을 사람 머리 바로 위에 맞추세요. 0원, 준비 3분입니다."}]},{"label":"완성 체크","name":"세 가지 인쇄물 완성","blocks":[{"type":"check","title":"완성 확인","items":["포스터 문구를 세 톤으로 받아 하나를 골랐다","배경 그림을 1장 이상 받았다","현수막 시안 PNG를 저장했다","포스터 시안 PNG를 저장했다","입간판 시안 PNG를 저장했다","인쇄 전 5체크를 통과했다"]},{"type":"note","tone":"tip","text":"세 인쇄물은 같은 배경·같은 색으로 맞추면 절 밖에서도 ‘한 절의 행사’로 보입니다. 같은 날 같은 테마로 만드세요."}]}]},{"id":"s5","num":"5강","title":"우리 절 맞춤 상품(굿즈)","day":"2일차","time":"19:00–21:00","hours":"2시간","goal":"굿즈 시안 5종","intro":"굿즈는 사찰 이름이 손에 쥐어지는 물건입니다. 오늘은 만들지 않고, 업체에 들고 갈 시안 5종을 만듭니다. 시안은 공짜입니다.","vars":[{"id":"phrase","label":"굿즈에 넣을 짧은 문구","type":"text","def":"마음이 머무는 곳","placeholder":"예: 마음이 머무는 곳"}],"steps":[{"label":"준비","name":"굿즈는 ‘그림만’ 인쇄합니다","blocks":[{"type":"p","text":"포스터는 종이 위에 인쇄하니 흰 바탕이 종이색이지만, 에코백·머그컵은 다릅니다. 흰 배경 그림을 그대로 올리면 로고 둘레에 각진 흰 네모가 남습니다."},{"type":"grid","items":[{"n":"1","title":"굿즈는 종이가 아니다","body":"천·유리·금속에는 흰색 잉크를 따로 찍지 않는 방식이 많습니다."},{"n":"2","title":"네모가 그대로 남는다","body":"로고 둘레에 각진 흰 테두리."},{"n":"3","title":"업체도 투명 PNG를 원한다","body":"배경 없는 파일이 기준입니다."}]},{"type":"check","title":"준비 확인","items":["2강에서 만든 캐릭터·연꽃 그림이 있다","넣을 짧은 문구를 정했다","저장할 폴더를 만들었다"]}]},{"label":"1단계","name":"대표 그림과 문구","blocks":[{"type":"p","text":"다섯 가지 굿즈에 같은 그림과 같은 문구를 씁니다. 그래야 한 벌로 보입니다. 문구는 10자 이내가 가장 좋습니다."},{"type":"prompt","label":"프롬프트 ① · 대표 그림 다듬기","tag":"챗GPT · 제미나이","text":"이 그림을 굿즈 인쇄용으로 다듬어 줘. 배경은 없애고(투명), 선은 굵게, 색은 두 가지로 줄여 줘. 형태와 표정은 바꾸지 마. 글자는 넣지 마.","note":"투명 배경 PNG 한 장이 굿즈의 첫 준비물입니다. JPG는 투명을 지원하지 않습니다."},{"type":"note","tone":"tip","text":"빨강·주황은 인쇄에서 더 어둡게 나옵니다. 한 단계 밝게 잡으세요. 로고를 작게 넣는 실수가 가장 많습니다."}]},{"label":"2단계","name":"다섯 가지 시안","blocks":[{"type":"prompt","label":"시안 ① · 에코백","tag":"챗GPT · 제미나이","text":"크림색 캔버스 에코백 목업을 만들어 줘. 가운데에 연꽃 로고와 ‘{phrase}’ 글자, 검정 1도 인쇄. 천 주름이 보이게, 배경은 회색 단색. 다른 글자는 넣지 마. 글자는 정확히.","note":"인쇄 영역 30×35cm · 가운데. 가방끈까지 함께 보이게."},{"type":"prompt","label":"시안 ② · 머그컵","tag":"챗GPT · 제미나이","text":"흰 머그컵 목업을 만들어 줘. 손잡이 반대쪽 가운데에 연꽃 로고와 ‘{phrase}’, 글자 높이 4cm 이상, 초록 1도. 배경은 회색 단색. 다른 글자는 넣지 마. 글자는 정확히.","note":"인쇄 영역 20×8cm · 손잡이 반대쪽 가운데 · 글자 높이 4cm 이상."},{"type":"prompt","label":"시안 ③ · 북마크","tag":"챗GPT · 제미나이","text":"5×15cm 북마크 시안을 만들어 줘. 위쪽에 연꽃과 ‘{phrase}’, 아래는 여백, 맨 위에 술(tassel). 크림색 종이에 초록·금색 2도. 다른 글자는 넣지 마. 글자는 정확히.","note":"5×15cm · 위 여백 5mm · 나눠 주기 가장 좋은 물건입니다."},{"type":"prompt","label":"시안 ④ · 텀블러","tag":"챗GPT · 제미나이","text":"스테인리스 텀블러 목업을 만들어 줘. 세로로 ‘{phrase}’와 연꽃, 위아래 여백 2cm. 검정 바탕에 금색 1도. 다른 글자는 넣지 마. 글자는 정확히.","note":"인쇄 영역 20×15cm · 위아래 여백 2cm · 세로 배치."},{"type":"prompt","label":"시안 ⑤ · 스티커","tag":"챗GPT · 제미나이","text":"원형 스티커 6cm, 2×2 배열 시트를 만들어 줘. 우리 절 동자승 캐릭터와 ‘{phrase}’, 점선 테두리, 칸 안에. 배경은 투명하게. 다른 글자는 넣지 마. 글자는 정확히.","note":"원형 6cm · 2×2 시트 · 접수대와 선물 포장에 두루 씁니다."},{"type":"note","tone":"warn","text":"다섯 장을 한 번에 시키지 말고 하나씩 만드세요. 마음에 드는 한 장이 나오면 그 그림을 기준으로 다음 굿즈를 만듭니다."}]},{"label":"3단계","name":"업체에 들고 갈 세 줄","blocks":[{"type":"p","text":"업체 상담에서 시안이 있는지 없는지가 결정적입니다. 시안이 있으면 “이 색으로, 이 자리에” 한마디면 끝납니다."},{"type":"table","head":["이럴 때","그냥 맡기면","시안을 들고 가면"],"rows":[["상담","“어떤 걸 원하세요?”부터 막힘","“이 색으로, 이 자리에” 한마디"],["견적","비슷한 상품 몇 개를 비교","같은 시안으로 두 곳만 비교"],["수정","나온 뒤에 고침 — 다시 인쇄","인쇄 전에 고침 — 낭비 0"]]},{"type":"prompt","label":"업체에 보낼 문자","tag":"그대로 복사","text":"안녕하세요, {temple}입니다. ‘{phrase}’ 문구로 굿즈 시안을 만들어 왔습니다. ① 품목·규격: 에코백 30×35cm ② 수량: 100개 ③ 납기: ○월 ○일. 시안 PNG를 함께 보냅니다. 견적 부탁드립니다.","note":"규격·수량·납기 세 가지만 정해 가면 상담이 5분에 끝납니다."},{"type":"note","tone":"tip","text":"처음에는 한 품목 100개부터. 다섯 품목을 한 번에 하면 비용도, 보관도 부담이 됩니다."}]},{"label":"완성 체크","name":"굿즈 시안 한 벌","blocks":[{"type":"check","title":"완성 확인","items":["투명 배경 대표 그림을 만들었다","에코백·머그컵·북마크·텀블러·스티커 시안 5종을 만들었다","모든 시안의 한글을 200%로 확대해 확인했다","규격·수량·납기를 정했다","업체 두 곳에 같은 시안으로 견적을 냈다"]},{"type":"note","tone":"tip","text":"시안과 견적을 한 폴더에 모아 두면, 내년에 같은 업체에 “작년 그 시안으로”라고 하면 됩니다."}]}]},{"id":"s6","num":"6강","title":"AI 시대 디지털 활용하기","day":"3일차","time":"09:00–11:30","hours":"2시간 30분","goal":"실무 템플릿·도구 보따리","intro":"마지막 강은 새로 만드는 시간이 아니라, 내일부터 그대로 쓸 템플릿을 보따리에 담는 시간입니다.","steps":[{"label":"준비","name":"보따리를 펼치기","blocks":[{"type":"p","text":"종무소 일은 크게 세 가지입니다. 알리는 일(문자·안내문), 정리하는 일(일정·회의록), 확인하는 일(공문·규정). 오늘 이 세 가지를 템플릿으로 만듭니다."},{"type":"grid","items":[{"n":"1","title":"알리는 일","body":"공지 문자 · 게시판 안내문"},{"n":"2","title":"정리하는 일","body":"행사 일정표 · 회의록"},{"n":"3","title":"확인하는 일","body":"공문 요약 · 개인정보 점검"}]},{"type":"check","title":"준비 확인","items":["챗GPT 또는 제미나이를 열었다","새 대화를 하나 시작했다","오늘 정리할 메모나 공문을 하나 가져왔다"]}]},{"label":"1단계","name":"알리는 일 — 문자와 안내문","blocks":[{"type":"prompt","label":"프롬프트 ① · 신도 공지 문자","tag":"챗GPT · 제미나이","text":"너는 {temple} 종무소에서 신도에게 안내 문자를 쓰는 사람이야. 아래 내용으로 문자 3개를 써 줘. 각 90자 이내, 존댓말, 이모지 없이. · 행사: {event} · 일시: {when} · 장소: {where} · 준비물: 없음. 끝에 ‘문의: {contact}’를 꼭 넣어 줘.","note":"90자를 넘으면 신도님이 끝까지 안 읽습니다. 세 개를 받아 그중 하나를 고르세요."},{"type":"prompt","label":"프롬프트 ② · 게시판 안내문","tag":"챗GPT · 제미나이","text":"너는 {temple} 종무소 사무장이야. 게시판에 붙일 ‘{event}’ 안내문을 써 줘. 큰 제목 1줄(20자 이내), 본문 3줄, 맨 아래 일시·장소·문의. 70대 어르신이 서서 읽어도 한 번에 알아듣게, 쉬운 말로.","note":"서서 읽는 글은 3줄이 한계입니다. 자세한 내용은 종무소로 오시게 하세요."},{"type":"note","tone":"tip","text":"문자와 안내문의 날짜·장소는 AI가 지어낼 수 있습니다. 보내기 전에 원본과 대조하세요."}]},{"label":"2단계","name":"정리하는 일 — 일정과 회의록","blocks":[{"type":"prompt","label":"프롬프트 ③ · 행사 일정표","tag":"챗GPT · 제미나이","text":"너는 {temple} 종무소 사무장이야. 아래 행사 메모를 표로 정리해 줘. 열은 ①날짜 ②시간 ③행사 ④장소 ⑤담당 ⑥준비물 ⑦마감일. 메모에 없는 칸은 비워 두고 지어내지 마. 마감일이 지난 일은 맨 위에 ‘지남’으로 표시해 줘.\n\n[여기에 메모를 붙여넣습니다]","note":"메모를 그대로 붙여넣으면 됩니다. 정리된 표는 그대로 인쇄해 게시판에 붙입니다."},{"type":"prompt","label":"프롬프트 ④ · 회의록","tag":"챗GPT · 제미나이","text":"너는 종무 회의록을 정리하는 사람이야. 아래 회의 녹취록을 회의록으로 정리해 줘. ① 개요(일시·장소·참석) ② 안건별 결정사항 ③ 할 일(담당·기한) ④ 다음 회의. 녹취록에 없는 내용은 만들지 말고, 확인이 필요한 부분은 ‘확인 필요’라고 표시해 줘.\n\n[여기에 녹취록을 붙여넣습니다]","note":"‘없는 내용은 만들지 말고, 확인 필요라고 표시해 줘’ — 이 한 줄이 회의록 사고를 막습니다."},{"type":"prompt","label":"프롬프트 ⑤ · 공문에서 할 일만 뽑기","tag":"챗GPT · 제미나이","text":"아래 공문에서 우리가 할 일, 내야 할 서류, 마감일만 뽑아 표로 정리해 줘. 열은 ①할 일 ②서류 ③담당 ④마감일. 공문에 없는 내용은 쓰지 말고, 확인이 필요한 부분은 ‘확인 필요’라고 표시해 줘.\n\n[여기에 공문을 붙여넣습니다]","note":"1강에서 배운 확인 습관 그대로입니다. 마감일은 원문과 꼭 대조하세요."},{"type":"note","tone":"warn","text":"회의 녹취록에는 신도·직원의 이름과 사적인 이야기가 들어 있습니다. 이름은 ‘A 스님’, ‘B 신도’처럼 바꿔서 넣으세요."}]},{"label":"3단계","name":"내 보따리 만들기","blocks":[{"type":"p","text":"여기까지 만든 것을 한 폴더에 모으면 6강 보따리가 됩니다. 폴더 이름은 ‘전법AI_보따리’처럼 날짜와 함께 붙이세요."},{"type":"list","items":["이 사이트의 프롬프트 20여 개 (1~6강)","2강 — 연꽃 그림 · 우리 절 캐릭터 · 스티커 시트 · 서류봉투 시안","3강 — 법문 PPT 1종과 발표자 대본","4강 — 현수막 · 포스터 · 입간판 시안","5강 — 굿즈 시안 5종","6강 — 문자 · 일정표 · 회의록 템플릿","1강 — 검증 기록지 1장"]},{"type":"lead","text":"내일부터 지킬 세 가지 — ① 개인정보는 빼고 묻는다 ② 확인하고 쓴다 ③ 고르는 것은 내가 한다"},{"type":"prompt","label":"보너스 프롬프트 · 내 말을 지시문으로","tag":"챗GPT · 제미나이","text":"나는 {temple} 종무소에서 일하는 사람이야. 지금부터 내가 하는 일을 하나씩 알려 줄 테니, AI에게 다시 시킬 수 있는 ‘지시문’으로 바꿔 줘. 내 말이 짧아도 의도를 살려서, 역할·대상·형식 세 칸이 들어가게 만들어 줘.","note":"이 한 문장을 기억하시면, 앞으로 어떤 일이 생겨도 스스로 템플릿을 만들 수 있습니다."}]},{"label":"완성 체크","name":"수료 — 보따리를 들고 나갑니다","blocks":[{"type":"check","title":"보따리 확인","items":["문자 템플릿 3개를 저장했다","게시판 안내문 템플릿을 저장했다","행사 일정표 템플릿을 저장했다","회의록 템플릿을 저장했다","내 보따리 폴더를 만들었다","개인정보 3초 점검을 습관으로 정했다"]},{"type":"note","tone":"tip","text":"AI는 스님을 대신하지 않습니다. 초안을 빨리 만들어 드리고, 고르고 확인하는 일은 스님이 하십니다. 오늘 배운 것은 그 ‘고르는 힘’입니다."},{"type":"p","text":"수고하셨습니다. 이 사이트는 폰에서 계속 열어 보실 수 있습니다. 프롬프트를 복사해 쓰실 때마다 우리 절 자료가 한 장씩 쌓입니다."}]}]}]}</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ── data ─────────────────────────────────────────── */
+  var DATA = JSON.parse(document.getElementById("data-fallback").textContent);
+  var FIELDS = DATA.fields || [];
+  var SESSIONS = DATA.sessions || [];
+  var SHORT = { s1: "AI 이론", s2: "이미지", s3: "PPT", s4: "인쇄물", s5: "굿즈", s6: "보따리" };
+  var TPLS = [];          /* {id, sid, text} */
+  var CVS = [];           /* canvas redraw functions */
+  var uid = 0;
+  var currentSid = "s1";
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+  function fieldDef(id){
+    for (var i=0;i<FIELDS.length;i++){ if (FIELDS[i].id===id) return FIELDS[i]; }
+    return { id:id, label:id, def:"", placeholder:"" };
+  }
+  function fv(id){
+    var v = lsGet("f."+id);
+    if (v === null || v === "") return fieldDef(id).def;
+    return v;
+  }
+  function sessionById(sid){
+    for (var i=0;i<SESSIONS.length;i++){ if (SESSIONS[i].id===sid) return SESSIONS[i]; }
+    return SESSIONS[0];
+  }
+  function sv(s, v){
+    var val = lsGet("v."+s.id+"."+v.id);
+    if (val === null || val === "") return v.def;
+    return val;
+  }
+  function targetOf(s){
+    var list = s.targets || [];
+    var id = lsGet("v."+s.id+".target") || (list[0] && list[0].id);
+    for (var i=0;i<list.length;i++){ if (list[i].id===id) return list[i]; }
+    return list[0];
+  }
+  function values(sid){
+    var m = {};
+    for (var i=0;i<FIELDS.length;i++){ m[FIELDS[i].id] = fv(FIELDS[i].id); }
+    var s = sessionById(sid);
+    var vars = s.vars || [];
+    for (var j=0;j<vars.length;j++){ m[vars[j].id] = sv(s, vars[j]); }
+    if (s.targets && s.targets.length){
+      var t = targetOf(s);
+      if (t){
+        m["t.audience"] = t.audience; m["t.minutes"] = t.minutes;
+        m["t.slides"] = t.slides; m["t.tone"] = t.tone;
+        m["t.structure"] = t.structure; m["t.name"] = t.name;
+      }
+    }
+    return m;
+  }
+  function fill(text, m){
+    return String(text).replace(/\{([A-Za-z.]+)\}/g, function(all, key){
+      return (m[key] !== undefined && m[key] !== null && m[key] !== "") ? m[key] : all;
+    });
+  }
+
+  /* ── html helpers ─────────────────────────────────── */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function ea(s){
+    return esc(s).replace(/"/g,"&quot;");
+  }
+  function rich(s){
+    return esc(s).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+  }
+  function newId(){ uid += 1; return "el"+uid; }
+
+  /* ── render ───────────────────────────────────────── */
+  function promptHTML(b, s){
+    var pid = newId();
+    TPLS.push({ id: pid, sid: s.id, text: b.text });
+    var tag = b.tag || "챗GPT · 제미나이";
+    var tagCls = (tag === "그대로 복사") ? " copyonly" : "";
+    return '<div class="prompt">' +
+      '<div class="phead"><span class="plabel">' + rich(b.label || "프롬프트") + '</span>' +
+      '<span class="ptag' + tagCls + '">' + rich(tag) + '</span></div>' +
+      '<pre class="ptext" id="' + pid + '">' + esc(fill(b.text, values(s.id))) + '</pre>' +
+      '<button class="copybtn" data-copy="' + pid + '" data-label="📋 복사하기"><span class="ci" aria-hidden="true">📋</span> 복사하기</button>' +
+      (b.note ? '<p class="pnote">' + rich(b.note) + '</p>' : '') +
+      '</div>';
+  }
+
+  function checkHTML(b, s, si, bi){
+    var out = '<div class="checkcard"><h4 class="checktitle">' + rich(b.title) + '</h4><div class="checks">';
+    for (var i=0;i<b.items.length;i++){
+      var key = "chk."+s.id+"."+si+"."+bi+"."+i;
+      var on = lsGet(key) === "1";
+      out += '<label><input type="checkbox" data-chk="' + key + '"' + (on ? " checked" : "") + '><span>' + rich(b.items[i]) + '</span></label>';
+    }
+    return out + '</div></div>';
+  }
+
+  function tableHTML(b){
+    var out = '<div class="tablewrap"><table><thead><tr>';
+    for (var i=0;i<b.head.length;i++){ out += '<th scope="col">' + rich(b.head[i]) + '</th>'; }
+    out += '</tr></thead><tbody>';
+    for (var r=0;r<b.rows.length;r++){
+      out += '<tr>';
+      for (var c=0;c<b.rows[r].length;c++){ out += '<td>' + rich(b.rows[r][c]) + '</td>'; }
+      out += '</tr>';
+    }
+    out += '</tbody></table></div>';
+    if (b.note) out += '<p class="tnote">' + rich(b.note) + '</p>';
+    return out;
+  }
+
+  function widgetHTML(kind, s){
+    if (kind === "question3"){
+      var role = lsGet("w.q3.role") || "너는 종무소 사무장이야.";
+      var aud  = lsGet("w.q3.aud")  || "60~70대 신도님께 보낼 문자야.";
+      var fmt  = lsGet("w.q3.fmt")  || "3문장, 정중한 말투로.";
+      return '<div class="widget q3"><p class="wlabel">세 칸을 채우면 아래에 바로 보낼 문장이 완성됩니다</p>' +
+        '<div class="q3grid">' +
+        '<label class="fld"><span>[역할] 누구에게 묻는가</span><input type="text" data-w="w.q3.role" value="' + ea(role) + '" placeholder="너는 종무소 사무장이야."></label>' +
+        '<label class="fld"><span>[대상] 누구에게 보여 줄 글인가</span><input type="text" data-w="w.q3.aud" value="' + ea(aud) + '" placeholder="60~70대 신도님께 보낼 문자야."></label>' +
+        '<label class="fld"><span>[형식] 몇 문장, 어떤 모양인가</span><input type="text" data-w="w.q3.fmt" value="' + ea(fmt) + '" placeholder="3문장, 정중한 말투로."></label>' +
+        '</div><pre class="ptext out" id="q3out"></pre>' +
+        '<div class="wrow"><button class="copybtn" data-copy="q3out" data-label="📋 복사하기"><span class="ci" aria-hidden="true">📋</span> 복사하기</button>' +
+        '<button class="ghostbtn" data-reset="q3">예시로 되돌리기</button></div></div>';
+    }
+    if (kind === "record"){
+      var q = lsGet("rec.q") || "";
+      var a = lsGet("rec.a") || "";
+      var src = lsGet("rec.src") || "";
+      var verdict = lsGet("rec.verdict") || "채택";
+      var opts = ["채택","수정해서 채택","보류(더 확인)","버림"];
+      var sel = "";
+      for (var i=0;i<opts.length;i++){ sel += '<option value="'+ea(opts[i])+'"'+(verdict===opts[i]?" selected":"")+'>'+esc(opts[i])+'</option>'; }
+      return '<div class="widget rec"><p class="wlabel">검증 기록지 — 이 네 칸을 채우면 ‘검증까지 마친 자료’가 됩니다</p>' +
+        '<div class="recgrid">' +
+        '<label class="fld"><span>질문</span><textarea data-r="rec.q" rows="2" placeholder="무엇을 물었나">' + esc(q) + '</textarea></label>' +
+        '<label class="fld"><span>AI 답 요약</span><textarea data-r="rec.a" rows="2" placeholder="핵심만 두 줄">' + esc(a) + '</textarea></label>' +
+        '<label class="fld"><span>확인한 곳</span><textarea data-r="rec.src" rows="2" placeholder="예: 법구경 12품 · 종단 홈페이지 · ○○스님 확인">' + esc(src) + '</textarea></label>' +
+        '<label class="fld"><span>최종 판단</span><select data-r="rec.verdict">' + sel + '</select></label>' +
+        '</div><pre class="ptext out" id="recout"></pre>' +
+        '<button class="copybtn" data-copy="recout" data-label="📋 기록지 복사"><span class="ci" aria-hidden="true">📋</span> 기록지 복사</button></div>';
+    }
+    if (kind === "target3"){
+      var cur = targetOf(s);
+      var out = '<div class="widget t3"><div class="t3grid">';
+      for (var k=0;k<s.targets.length;k++){
+        var t = s.targets[k];
+        out += '<button class="tcard' + (cur && cur.id===t.id ? ' on' : '') + '" data-target="' + t.id + '">' +
+          '<span class="tname">' + esc(t.name) + '</span>' +
+          '<span class="tmeta">' + esc(t.audience) + ' · ' + esc(t.slides) + '</span>' +
+          '<span class="tstruct">' + esc(t.structure) + '</span></button>';
+      }
+      out += '</div><p class="t3note">고른 대상: <b id="t3cur">' + (cur ? esc(cur.name) : "") + '</b> — 아래 프롬프트가 이 대상으로 바뀝니다.</p></div>';
+      return out;
+    }
+    if (kind === "canvas"){
+      var themes = [
+        { id:"cream", name:"한지 크림", c:"#faf7f0" },
+        { id:"green", name:"절집 초록", c:"#1f4d3a" },
+        { id:"ink", name:"먹빛", c:"#1c1b19" },
+        { id:"sunset", name:"노을", c:"#a34d0d" }
+      ];
+      var th = "";
+      for (var m=0;m<themes.length;m++){
+        th += '<button class="chip" data-theme="' + themes[m].id + '"><i class="sw" style="background:' + themes[m].c + '"></i>' + themes[m].name + '</button>';
+      }
+      return '<div class="widget cvw" id="cvw">' +
+        '<div class="cv-controls">' +
+        '<label class="fld wide"><span>사찰명</span><input type="text" data-f="temple" autocomplete="off" value="' + ea(fv("temple")) + '"></label>' +
+        '<label class="fld wide"><span>행사명</span><input type="text" data-f="event" autocomplete="off" value="' + ea(fv("event")) + '"></label>' +
+        '<label class="fld"><span>일시</span><input type="text" data-f="when" autocomplete="off" value="' + ea(fv("when")) + '"></label>' +
+        '<label class="fld"><span>장소</span><input type="text" data-f="where" autocomplete="off" value="' + ea(fv("where")) + '"></label>' +
+        '<label class="fld"><span>문의</span><input type="text" data-f="contact" autocomplete="off" value="' + ea(fv("contact")) + '"></label>' +
+        '</div>' +
+        '<div class="cv-row"><span class="rowlab">규격</span><div class="chips">' +
+        '<button class="chip" data-ratio="banner">현수막 50:9</button>' +
+        '<button class="chip" data-ratio="poster">A2 포스터</button>' +
+        '<button class="chip" data-ratio="standee">입간판</button></div></div>' +
+        '<div class="cv-row"><span class="rowlab">색</span><div class="chips">' + th + '</div></div>' +
+        '<div class="cv-row"><span class="rowlab">글자</span><div class="chips">' +
+        '<button class="chip" data-scale="0.88">작게</button>' +
+        '<button class="chip" data-scale="1">보통</button>' +
+        '<button class="chip" data-scale="1.12">크게</button></div></div>' +
+        '<div class="cv-row"><span class="rowlab">배경</span>' +
+        '<label class="filebtn">사진 올리기<input type="file" accept="image/*" class="cvfile" hidden></label>' +
+        '<button class="ghostbtn" data-cvimg="clear" style="min-height:44px">사진 지우기</button>' +
+        '<span class="cvspec" id="cvspec"></span></div>' +
+        '<div class="cv-row"><span class="rowlab">미리보기</span><div class="chips">' +
+        '<button class="chip on" data-zoom="1">화면에 맞춤</button>' +
+        '<button class="chip" data-zoom="2.5">크게 보기</button></div></div>' +
+        '<div class="cv-stage" id="cvstage"><canvas id="cvcanvas" width="4000" height="720" aria-label="현수막·포스터 시안 미리보기"></canvas></div>' +
+        '<p class="cvzoom-note">현수막은 폰 화면에 작게 보입니다. ‘크게 보기’를 누르면 옆으로 넘겨 글자를 확인할 수 있습니다.</p>' +
+        '<button class="copybtn" id="cvdl"><span class="ci" aria-hidden="true">⬇</span> PNG로 저장</button>' +
+        '<p class="pnote">현수막은 이 파일 그대로 인쇄해도 됩니다. 포스터·입간판은 인쇄소에서 300dpi PDF로 한 번 더 받으세요. 글자 모양은 이 화면 그대로입니다.</p>' +
+        '</div>';
+    }
+    return "";
+  }
+
+  function blockHTML(b, s, si, bi){
+    var t = b.type;
+    if (t === "p") return '<p class="p">' + rich(b.text) + '</p>';
+    if (t === "lead") return '<p class="lead">' + rich(b.text) + '</p>';
+    if (t === "h") return '<h4 class="h4">' + rich(b.text) + '</h4>';
+    if (t === "list"){
+      var li = "";
+      for (var i=0;i<b.items.length;i++){ li += '<li>' + rich(b.items[i]) + '</li>'; }
+      return '<ul class="list">' + li + '</ul>';
+    }
+    if (t === "note"){
+      var tone = (b.tone === "warn") ? "warn" : "tip";
+      return '<div class="note ' + tone + '"><span class="nicon">' + (tone === "warn" ? "주의" : "TIP") + '</span><div>' + rich(b.text) + '</div></div>';
+    }
+    if (t === "grid"){
+      var g = "";
+      for (var j=0;j<b.items.length;j++){
+        var it = b.items[j];
+        g += '<div class="gcard"><span class="gnum">' + esc(it.n) + '</span><h4>' + rich(it.title) + '</h4><p>' + rich(it.body) + '</p></div>';
+      }
+      return '<div class="grid">' + g + '</div>';
+    }
+    if (t === "table") return tableHTML(b);
+    if (t === "prompt") return promptHTML(b, s);
+    if (t === "check") return checkHTML(b, s, si, bi);
+    if (t === "widget") return widgetHTML(b.kind, s);
+    return "";
+  }
+
+  function varsHTML(s){
+    var vars = s.vars || [];
+    if (!vars.length) return "";
+    var out = '<div class="vars">';
+    for (var i=0;i<vars.length;i++){
+      var v = vars[i];
+      var val = sv(s, v);
+      out += '<label class="fld"><span>' + esc(v.label) + '</span>';
+      if (v.type === "select"){
+        out += '<select data-v="' + s.id + '.' + v.id + '">';
+        for (var j=0;j<v.options.length;j++){
+          out += '<option value="' + ea(v.options[j]) + '"' + (val === v.options[j] ? " selected" : "") + '>' + esc(v.options[j]) + '</option>';
+        }
+        out += '</select>';
+      } else {
+        out += '<input type="text" data-v="' + s.id + '.' + v.id + '" value="' + ea(val) + '" placeholder="' + ea(v.placeholder || "") + '" autocomplete="off">';
+      }
+      out += '</label>';
+    }
+    out += '<p class="vnote">이 강에서만 쓰는 칸입니다. 바꾸면 아래 프롬프트 문장이 바로 바뀝니다.</p></div>';
+    return out;
+  }
+
+  function stepDone(sid, si){ return lsGet("step."+sid+"."+si) === "1"; }
+
+  function sessionHTML(s){
+    var steps = s.steps || [];
+    var tabs = "";
+    for (var i=0;i<steps.length;i++){
+      var done = stepDone(s.id, i);
+      tabs += '<li><button class="sbtn' + (done ? " done" : "") + '" data-goto="' + s.id + ':' + i + '">' +
+        '<span class="sdot">' + (done ? "✓" : (i+1)) + '</span><span class="stxt">' + esc(steps[i].label) + '</span></button></li>';
+    }
+    var body = "";
+    for (var k=0;k<steps.length;k++){
+      var st = steps[k];
+      var blocks = "";
+      for (var b=0;b<st.blocks.length;b++){ blocks += blockHTML(st.blocks[b], s, k, b); }
+      var isLast = (k === steps.length-1);
+      var d = stepDone(s.id, k);
+      body += '<section class="step" id="' + s.id + '-' + k + '" data-step="' + k + '">' +
+        '<div class="step-head"><span class="snum">' + (k===0 ? "준비" : (isLast ? "마무리" : k + "단계")) + '</span>' +
+        '<h3>' + esc(st.name) + '</h3></div><div class="blocks">' + blocks + '</div>' +
+        '<button class="donebtn' + (d ? " done" : "") + (isLast ? " finish" : "") + '" data-done="step.' + s.id + '.' + k + '"' +
+        ' data-label="' + (isLast ? "이 강 마쳤어요" : "이 단계 완료") + '" data-on="' + (isLast ? "✓ 이 강을 마쳤습니다" : "✓ 완료했어요") + '">' +
+        (d ? (isLast ? "✓ 이 강을 마쳤습니다" : "✓ 완료했어요") : (isLast ? "이 강 마쳤어요" : "이 단계 완료")) +
+        '</button></section>';
+    }
+    var nextIdx = -1;
+    for (var n=0;n<SESSIONS.length;n++){ if (SESSIONS[n].id === s.id){ nextIdx = n+1; break; } }
+    var nextBtn = "";
+    if (nextIdx > 0 && nextIdx < SESSIONS.length){
+      var nx = SESSIONS[nextIdx];
+      nextBtn = '<div style="margin-top:18px"><button class="ghostbtn" data-tab="' + nx.id + '" style="width:100%">' +
+        esc(nx.num) + ' · ' + esc(nx.title) + ' 로 →</button></div>';
+    }
+
+    return '<div class="hero">' +
+      '<div class="hero-top"><span class="badge">' + esc(s.num) + '</span><span class="when">' + esc(s.day) + ' ' + esc(s.time) + ' · ' + esc(s.hours) + '</span></div>' +
+      '<h2>' + esc(s.title) + '</h2>' +
+      '<p class="goal"><b>오늘 완성</b>' + esc(s.goal) + '</p>' +
+      '<p class="intro">' + esc(s.intro) + '</p></div>' +
+      varsHTML(s) +
+      '<ol class="stepper" aria-label="진행 단계">' + tabs + '</ol>' +
+      body + nextBtn;
+  }
+
+  function render(){
+    var tabsEl = document.getElementById("tabs");
+    var t = "";
+    for (var i=0;i<SESSIONS.length;i++){
+      var s = SESSIONS[i];
+      t += '<button class="tab" role="tab" id="tab-' + s.id + '" aria-controls="' + s.id + '" data-tab="' + s.id + '" aria-selected="false">' +
+        '<span class="tn">' + (i+1) + '</span>' + esc((s.num||"") + " " + (SHORT[s.id] || s.title)) +
+        '<span class="tdot" aria-hidden="true"></span></button>';
+    }
+    tabsEl.innerHTML = t;
+
+    var host = document.getElementById("sessions");
+    var html = "";
+    for (var j=0;j<SESSIONS.length;j++){
+      html += '<section class="session" id="' + SESSIONS[j].id + '" role="tabpanel" aria-labelledby="tab-' + SESSIONS[j].id + '">' +
+        sessionHTML(SESSIONS[j]) + '</section>';
+    }
+    host.innerHTML = html;
+
+    for (var k=0;k<TPLS.length;k++){
+      var o = TPLS[k];
+      var el = document.getElementById(o.id);
+      if (el) el._tpl = o.text;
+    }
+
+    var total = 0;
+    for (var m=0;m<SESSIONS.length;m++){ total += (SESSIONS[m].steps || []).length; }
+    document.getElementById("ptot").textContent = total;
+
+    initWidgets();
+    refreshChips();
+    updateQ3();
+    updateRec();
+    var savedTab = null;
+    try { savedTab = sessionStorage.getItem("mt.tab"); } catch(e){ savedTab = null; }
+    setActive(savedTab || "s1", true);
+    refreshProgress();
+  }
+
+  function initWidgets(){
+    CVS = [];
+    var cvw = document.getElementById("cvw");
+    if (cvw) initCanvas(cvw);
+  }
+
+  /* ── session switching ────────────────────────────── */
+  function setActive(sid, noScroll){
+    if (!sessionById(sid) || !document.getElementById(sid)) sid = SESSIONS[0].id;
+    currentSid = sid;
+    var secs = document.querySelectorAll(".session");
+    for (var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id === sid); }
+    var tabs = document.querySelectorAll(".tab");
+    for (var j=0;j<tabs.length;j++){
+      var on = tabs[j].getAttribute("data-tab") === sid;
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    try { sessionStorage.setItem("mt.tab", sid); } catch(e){}
+    if (!noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ── progress / step state ────────────────────────── */
+  function refreshProgress(){
+    var done = 0, total = 0;
+    for (var i=0;i<SESSIONS.length;i++){
+      var s = SESSIONS[i], steps = s.steps || [], all = true;
+      for (var j=0;j<steps.length;j++){
+        total += 1;
+        if (stepDone(s.id, j)) done += 1; else all = false;
+      }
+      var tab = document.getElementById("tab-"+s.id);
+      if (tab) tab.classList.toggle("alldone", all);
+      var ol = document.querySelector("#"+s.id+" .stepper");
+      if (ol){
+        var btns = ol.querySelectorAll(".sbtn");
+        for (var k=0;k<btns.length;k++){
+          var isDone = stepDone(s.id, k);
+          btns[k].classList.toggle("done", isDone);
+          btns[k].classList.toggle("current", !isDone && firstUndone(s.id) === k);
+          var dot = btns[k].querySelector(".sdot");
+          if (dot) dot.textContent = isDone ? "✓" : String(k+1);
+        }
+      }
+    }
+    document.getElementById("pnow").textContent = done;
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById("pfill").style.width = pct + "%";
+  }
+  function firstUndone(sid){
+    var s = sessionById(sid), steps = s.steps || [];
+    for (var i=0;i<steps.length;i++){ if (!stepDone(sid, i)) return i; }
+    return -1;
+  }
+
+  /* ── fields & templates ───────────────────────────── */
+  function refreshChips(){
+    var box = document.getElementById("ichips");
+    var wanted = ["temple","event","where"];
+    var html = "";
+    for (var i=0;i<wanted.length;i++){
+      var f = fieldDef(wanted[i]);
+      html += '<span class="ichip">' + esc(fv(wanted[i])) + '</span>';
+    }
+    box.innerHTML = html;
+  }
+  function refreshTemplates(){
+    for (var i=0;i<TPLS.length;i++){
+      var o = TPLS[i];
+      var el = document.getElementById(o.id);
+      if (el && el._tpl) el.textContent = fill(el._tpl, values(o.sid));
+    }
+  }
+  function syncFieldInputs(id, val, except){
+    var els = document.querySelectorAll('[data-f="'+id+'"]');
+    for (var i=0;i<els.length;i++){ if (els[i] !== except && els[i].value !== val) els[i].value = val; }
+  }
+
+  /* ── widgets: question 3 / record ─────────────────── */
+  function updateQ3(){
+    var out = document.getElementById("q3out");
+    if (!out) return;
+    var role = lsGet("w.q3.role") || "너는 종무소 사무장이야.";
+    var aud = lsGet("w.q3.aud") || "60~70대 신도님께 보낼 문자야.";
+    var fmt = lsGet("w.q3.fmt") || "3문장, 정중한 말투로.";
+    out.textContent = [role, aud, fmt].join(" ").replace(/\s+/g," ").trim();
+  }
+  function updateRec(){
+    var out = document.getElementById("recout");
+    if (!out) return;
+    var d = new Date();
+    var ymd = d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
+    var q = lsGet("rec.q") || "";
+    var a = lsGet("rec.a") || "";
+    var src = lsGet("rec.src") || "";
+    var v = lsGet("rec.verdict") || "채택";
+    out.textContent = "검증 기록지 (" + ymd + ")\n" +
+      "· 질문: " + (q || "—") + "\n" +
+      "· AI 답 요약: " + (a || "—") + "\n" +
+      "· 확인한 곳: " + (src || "—") + "\n" +
+      "· 최종 판단: " + v;
+  }
+
+  /* ── toast & copy ─────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, btn){
+    function done(ok){
+      if (btn){
+        var label = btn.getAttribute("data-label") || "📋 복사하기";
+        btn.classList.add("copied");
+        btn.textContent = ok ? "✓ 복사 완료!" : "아래 칸에서 길게 눌러 복사하세요";
+        setTimeout(function(){
+          btn.classList.remove("copied");
+          btn.innerHTML = label.indexOf("📋") === 0 ? '<span class="ci" aria-hidden="true">📋</span> ' + label.slice(2).trim() : label;
+        }, 2200);
+      }
+      if (ok) toast("복사했어요 — AI 채팅창에 붙여넣으세요.");
+    }
+    /* 1) 폰 안에서 가장 잘 되는 방법: 숨은 칸을 선택해 복사 (누른 순간에 바로) */
+    if (execCopy(text)){ done(true); return; }
+    done(false);
+    showManual(text);
+  }
+  function execCopy(text){
+    /* ① 칸에 담아 범위를 잡고 복사 — 키보드가 올라오지 않는 방식 */
+    var box = document.createElement("div");
+    box.setAttribute("contenteditable", "true");
+    box.style.cssText = "position:fixed;top:0;left:0;width:2px;height:2px;overflow:hidden;opacity:0.02;z-index:-1;-webkit-user-select:text";
+    box.textContent = text;
+    document.body.appendChild(box);
+    var ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    if (box.parentNode) box.parentNode.removeChild(box);
+    if (ok) return true;
+
+    /* ② 숨은 입력칸 방식 */
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0.02;z-index:-1";
+    document.body.appendChild(ta);
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    return ok;
+  }
+  function showManual(text){
+    var old = document.getElementById("manualCopy");
+    if (old) old.parentNode.removeChild(old);
+    var box = document.createElement("div");
+    box.id = "manualCopy";
+    box.className = "manual";
+    box.innerHTML = '<div class="manual-in"><p class="manual-t">복사할 문장 — 길게 눌러 전체 선택한 뒤 ‘복사’</p>' +
+      '<pre class="manual-p"></pre><button class="copybtn" id="manualClose">닫기</button></div>';
+    box.querySelector(".manual-p").textContent = text;
+    document.body.appendChild(box);
+    box.addEventListener("click", function(ev){
+      if (ev.target === box || (ev.target.id === "manualClose")){ if (box.parentNode) box.parentNode.removeChild(box); }
+    });
+    var pre = box.querySelector(".manual-p");
+    try {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = document.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    } catch(e){}
+  }
+
+  /* ── canvas banner maker ──────────────────────────── */
+  function initCanvas(root){
+    var cv = root.querySelector("#cvcanvas");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var PRESETS = {
+      banner: { w:4000, h:720,  land:true,  label:"현수막", spec:"500×90cm · 4000×720px" },
+      poster: { w:1748, h:2480, land:false, label:"A2 포스터", spec:"A2 420×594mm · 1748×2480px" },
+      standee:{ w:1200, h:3200, land:false, label:"입간판", spec:"60×160cm · 1200×3200px" }
+    };
+    var THEMES = {
+      cream: { bg:"#faf7f0", ink:"#1f4d3a", accent:"#b45309", sub:"#6f6a5e", band:"#1f4d3a", bandInk:"#faf7f0", scrim:"rgba(250,247,240,0.80)" },
+      green: { bg:"#1f4d3a", ink:"#faf7f0", accent:"#d8b47a", sub:"#cfdccf", band:"#14352a", bandInk:"#f3ead9", scrim:"rgba(18,44,34,0.70)" },
+      ink:   { bg:"#1c1b19", ink:"#f3ece0", accent:"#c47a2e", sub:"#b9b0a2", band:"#0f0e0d", bandInk:"#f3ece0", scrim:"rgba(14,13,12,0.68)" },
+      sunset:{ bg:"#a34d0d", ink:"#fdf6ec", accent:"#ffd9a8", sub:"#f3d3b2", band:"#7a3504", bandInk:"#fdf6ec", scrim:"rgba(112,52,12,0.70)" }
+    };
+    var SANS = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    var SERIF = '"Hahmlet","Nanum Myeongjo","Noto Serif KR",serif';
+
+    var st = {
+      ratio: lsGet("cv.ratio") || "banner",
+      theme: lsGet("cv.theme") || "cream",
+      scale: parseFloat(lsGet("cv.scale") || "1"),
+      img: null
+    };
+    if (!PRESETS[st.ratio]) st.ratio = "banner";
+    if (!THEMES[st.theme]) st.theme = "cream";
+    if (!(st.scale > 0.5 && st.scale < 2)) st.scale = 1;
+
+    var specEl = root.querySelector("#cvspec");
+    var fileEl = root.querySelector(".cvfile");
+
+    function f(family, size, weight){
+      return (weight || 400) + " " + Math.round(size) + "px " + family;
+    }
+    function hexA(hex, a){
+      var n = parseInt(hex.slice(1), 16);
+      var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+    }
+    function measureSpaced(t, sp){
+      var w = 0;
+      for (var i=0;i<t.length;i++){
+        w += ctx.measureText(t.charAt(i)).width + (i < t.length-1 ? sp : 0);
+      }
+      return w;
+    }
+    function drawSpaced(t, cx, y, sp){
+      var prev = ctx.textAlign;
+      ctx.textAlign = "left";
+      var w = measureSpaced(t, sp);
+      var x = cx - w/2;
+      for (var i=0;i<t.length;i++){
+        var ch = t.charAt(i);
+        ctx.fillText(ch, x, y);
+        x += ctx.measureText(ch).width + sp;
+      }
+      ctx.textAlign = prev;
+    }
+    function wrapText(text, maxW){
+      var words = String(text).split(/\s+/);
+      var lines = [], cur = "";
+      for (var i=0;i<words.length;i++){
+        var w = words[i];
+        if (!w) continue;
+        var test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width <= maxW){ cur = test; continue; }
+        if (cur) lines.push(cur);
+        if (ctx.measureText(w).width > maxW){
+          var piece = "";
+          for (var j=0;j<w.length;j++){
+            var p2 = piece + w.charAt(j);
+            if (piece && ctx.measureText(p2).width > maxW){ lines.push(piece); piece = w.charAt(j); }
+            else piece = p2;
+          }
+          cur = piece;
+        } else { cur = w; }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    function fitOne(text, maxW, baseSize, family, weight){
+      var size = baseSize;
+      for (var n=0;n<40;n++){
+        ctx.font = f(family, size, weight);
+        if (ctx.measureText(text).width <= maxW || size <= baseSize*0.45) break;
+        size *= 0.94;
+      }
+      return size;
+    }
+    /* 두 줄이 될 때는 앞뒤 폭이 비슷하게 나누어, 마지막 줄만 짧게 남지 않게 합니다. */
+    function wrapBalance(text, maxW){
+      var greedy = wrapText(text, maxW);
+      if (greedy.length !== 2) return greedy;
+      var words = String(text).split(/\s+/).filter(function(x){ return !!x; });
+      if (words.length < 2) return greedy;
+      var best = null;
+      for (var k=1;k<words.length;k++){
+        var a = words.slice(0,k).join(" "), b = words.slice(k).join(" ");
+        if (ctx.measureText(a).width > maxW || ctx.measureText(b).width > maxW) continue;
+        var d = Math.abs(ctx.measureText(a).width - ctx.measureText(b).width);
+        if (!best || d < best.d) best = { d:d, lines:[a,b] };
+      }
+      if (best){
+        var gd = Math.abs(ctx.measureText(greedy[0]).width - ctx.measureText(greedy[1]).width);
+        if (best.d < gd*0.6) return best.lines;
+      }
+      return greedy;
+    }
+    function fitLines(text, maxW, baseSize, maxLines, family, weight){
+      var size = baseSize, lines = [];
+      for (var n=0;n<48;n++){
+        ctx.font = f(family, size, weight);
+        lines = wrapBalance(text, maxW);
+        if (lines.length <= maxLines) break;
+        size *= 0.94;
+        if (size < baseSize*0.4){ size = baseSize*0.4; break; }
+      }
+      ctx.font = f(family, size, weight);
+      lines = wrapBalance(text, maxW);
+      if (lines.length > maxLines) lines = lines.slice(0, maxLines);
+      return { size:size, lines:lines };
+    }
+    function lotus(cx, cy, r, color){
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      for (var i=-2;i<=2;i++){
+        ctx.save();
+        ctx.rotate(i*0.40);
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.quadraticCurveTo(-r*0.46, -r*0.52, 0, -r);
+        ctx.quadraticCurveTo(r*0.46, -r*0.52, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r*0.15, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    function coverDraw(img, w, h){
+      var ir = img.width / img.height, cr = w / h, dw, dh, dx, dy;
+      if (ir > cr){ dh = h; dw = h * ir; } else { dw = w; dh = w / ir; }
+      dx = (w - dw)/2; dy = (h - dh)/2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function draw(){
+      var P = PRESETS[st.ratio], T = THEMES[st.theme];
+      var w = P.w, h = P.h, k = Math.min(w, h);
+      cv.width = w; cv.height = h;
+      var m = values("s4");
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, w, h);
+      if (st.img){
+        coverDraw(st.img, w, h);
+        ctx.fillStyle = T.scrim;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      /* 세로 시안: 아래 빈 자리에 은은한 연꽃 표식 */
+      if (!P.land && !st.img){
+        ctx.save();
+        ctx.globalAlpha = (st.theme === "cream") ? 0.055 : 0.085;
+        lotus(w/2, h*0.83, k*0.075, T.accent);
+        ctx.restore();
+      }
+
+      var shadow = !!st.img;
+      function setText(color, font, align){
+        ctx.fillStyle = color; ctx.font = font;
+        ctx.textAlign = align || "center"; ctx.textBaseline = "middle";
+        if (shadow){ ctx.shadowColor = "rgba(0,0,0,0.38)"; ctx.shadowBlur = k*0.02; ctx.shadowOffsetY = k*0.003; }
+        else { ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+      }
+      function clearShadow(){ ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+
+      if (P.land){
+        /* 왼쪽: 연꽃 + 사찰명 / 오른쪽: 행사명 중심 */
+        var hx = w*0.085;
+        lotus(hx, h*0.40, h*0.135, T.accent);
+        setText(T.sub, f(SANS, h*0.052, 600));
+        drawSpaced(m.temple, hx, h*0.60, h*0.009);
+
+        var areaL = w*0.16, areaW = w*0.80, ccx = areaL + areaW/2, maxW = areaW*0.95;
+        ctx.strokeStyle = hexA(T.accent, 0.22);
+        ctx.lineWidth = Math.max(1, k*0.0015);
+        ctx.beginPath();
+        ctx.moveTo(w*0.132, h*0.28); ctx.lineTo(w*0.132, h*0.72);
+        ctx.stroke();
+        var fit = fitLines(m.event, maxW, h*0.235*st.scale, 2, SERIF, 700);
+        var lh = fit.size*1.18;
+        var ruleH = Math.max(2, h*0.006);
+        var g1 = h*0.045, g2 = h*0.020, g3 = h*0.034;
+        var metaS = fitOne(m.when + "   ·   " + m.where, maxW, h*0.072, SANS, 500);
+        var contS = fitOne(m.contact, maxW*0.6, h*0.054, SANS, 500);
+        var blockH = fit.lines.length*lh + g1 + ruleH + g2 + metaS + g3 + contS;
+        var y = h*0.10 + Math.max(0, (h*0.78 - blockH)/2);
+
+        setText(T.ink, f(SERIF, fit.size, 700));
+        for (var i=0;i<fit.lines.length;i++){ ctx.fillText(fit.lines[i], ccx, y + lh/2 + i*lh); }
+        y += fit.lines.length*lh + g1;
+        clearShadow();
+        ctx.fillStyle = T.accent;
+        ctx.fillRect(ccx - w*0.045, y, w*0.09, ruleH);
+        y += ruleH + g2;
+        setText(T.ink, f(SANS, metaS, 500));
+        ctx.fillText(m.when + "   ·   " + m.where, ccx, y + metaS/2);
+        y += metaS + g3;
+        setText(T.sub, f(SANS, contS, 500));
+        ctx.fillText(m.contact, ccx, y + contS/2);
+        clearShadow();
+      } else {
+        var cx2 = w/2;
+        lotus(cx2, h*0.105, k*0.075, T.accent);
+        setText(T.sub, f(SANS, h*0.026, 600));
+        drawSpaced(m.temple, cx2, h*0.162, h*0.005);
+
+        var fit2 = fitLines(m.event, w*0.80, h*0.092*st.scale, 3, SERIF, 700);
+        var lh2 = fit2.size*1.18;
+        var ruleH2 = Math.max(2, k*0.0035);
+        var h1 = h*0.026, h2 = h*0.018, h3 = h*0.014;
+        var wfit = fitLines(m.when, w*0.76, h*0.036, 2, SANS, 500);
+        var wLh = wfit.size*1.22;
+        var whereS = fitOne(m.where, w*0.72, h*0.030, SANS, 500);
+        var blockH2 = fit2.lines.length*lh2 + h1 + ruleH2 + h2 + wfit.lines.length*wLh + h3 + whereS;
+        var y2 = h*0.24 + Math.max(0, (h*0.55 - blockH2)/2);
+
+        setText(T.ink, f(SERIF, fit2.size, 700));
+        for (var j=0;j<fit2.lines.length;j++){ ctx.fillText(fit2.lines[j], cx2, y2 + lh2/2 + j*lh2); }
+        y2 += fit2.lines.length*lh2 + h1;
+        clearShadow();
+        ctx.fillStyle = T.accent;
+        ctx.fillRect(cx2 - w*0.07, y2, w*0.14, ruleH2);
+        y2 += ruleH2 + h2;
+        setText(T.ink, f(SANS, wfit.size, 500));
+        for (var q=0;q<wfit.lines.length;q++){ ctx.fillText(wfit.lines[q], cx2, y2 + wLh/2 + q*wLh); }
+        y2 += wfit.lines.length*wLh + h3;
+        setText(T.sub, f(SANS, whereS, 500));
+        ctx.fillText(m.where, cx2, y2 + whereS/2);
+
+        /* bottom band */
+        clearShadow();
+        var bandY = h*0.90;
+        ctx.fillStyle = T.band;
+        ctx.fillRect(0, bandY, w, h-bandY);
+        setText(T.bandInk, f(SANS, h*0.030, 600));
+        drawSpaced(m.contact, cx2, bandY + (h-bandY)/2, h*0.005);
+        clearShadow();
+      }
+
+      /* gold double border (맨 위에) */
+      var bp = Math.round(k*0.045);
+      ctx.strokeStyle = hexA(T.accent, 0.55);
+      ctx.lineWidth = Math.max(2, k*0.0045);
+      ctx.strokeRect(bp, bp, w-bp*2, h-bp*2);
+      ctx.strokeStyle = hexA(T.accent, 0.22);
+      ctx.lineWidth = Math.max(1, k*0.0016);
+      ctx.strokeRect(bp*1.55, bp*1.55, w-bp*3.1, h-bp*3.1);
+
+      if (specEl) specEl.textContent = P.spec;
+    }
+
+    /* controls */
+    function mark(group, attr, value){
+      var chips = root.querySelectorAll('[data-'+attr+']');
+      for (var i=0;i<chips.length;i++){
+        chips[i].classList.toggle("on", chips[i].getAttribute("data-"+attr) === value);
+      }
+    }
+    mark("ratio", "ratio", st.ratio);
+    mark("theme", "theme", st.theme);
+    mark("scale", "scale", String(st.scale));
+
+    root.addEventListener("click", function(e){
+      var z = e.target.closest ? e.target.closest("[data-zoom]") : null;
+      if (z && root.contains(z)){
+        var stage = root.querySelector("#cvstage");
+        var big = z.getAttribute("data-zoom") !== "1";
+        stage.classList.toggle("zoom2", big);
+        var zs = root.querySelectorAll("[data-zoom]");
+        for (var zi=0; zi<zs.length; zi++){ zs[zi].classList.toggle("on", zs[zi] === z); }
+        if (big) stage.scrollLeft = 0;
+        return;
+      }
+      var el = e.target.closest ? e.target.closest("[data-ratio],[data-theme],[data-scale],[data-cvimg]") : null;
+      if (!el || !root.contains(el)) return;
+      if (el.hasAttribute("data-ratio")){
+        st.ratio = el.getAttribute("data-ratio");
+        lsSet("cv.ratio", st.ratio);
+        mark("ratio", "ratio", st.ratio); draw();
+      } else if (el.hasAttribute("data-theme")){
+        st.theme = el.getAttribute("data-theme");
+        lsSet("cv.theme", st.theme);
+        mark("theme", "theme", st.theme); draw();
+      } else if (el.hasAttribute("data-scale")){
+        st.scale = parseFloat(el.getAttribute("data-scale"));
+        lsSet("cv.scale", String(st.scale));
+        mark("scale", "scale", String(st.scale)); draw();
+      } else if (el.getAttribute("data-cvimg") === "clear"){
+        st.img = null; draw(); toast("배경 사진을 지웠어요.");
+      }
+    });
+
+    fileEl.addEventListener("change", function(){
+      var file = fileEl.files && fileEl.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img = new Image();
+        img.onload = function(){ st.img = img; draw(); toast("배경 사진을 올렸어요."); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      fileEl.value = "";
+    });
+
+    var dl = root.querySelector("#cvdl");
+    dl.addEventListener("click", function(){
+      var m = values("s4");
+      var name = (m.temple || "절") + "_" + PRESETS[st.ratio].label.replace(/\s+/g, "") + ".png";
+      var url = cv.toDataURL("image/png");
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      toast("PNG를 저장했어요 — 사진첩이나 다운로드 폴더를 확인하세요.");
+    });
+
+    CVS.push(draw);
+    draw();
+  }
+
+  /* ── events ───────────────────────────────────────── */
+  document.addEventListener("click", function(e){
+    var tgt = e.target;
+    var tabBtn = tgt.closest ? tgt.closest("[data-tab]") : null;
+    if (tabBtn){
+      setActive(tabBtn.getAttribute("data-tab")); return;
+    }
+    var copyBtn = tgt.closest ? tgt.closest("[data-copy]") : null;
+    if (copyBtn){
+      var src = document.getElementById(copyBtn.getAttribute("data-copy"));
+      if (src) copyText(src.textContent.trim(), copyBtn);
+      return;
+    }
+    var doneBtn = tgt.closest ? tgt.closest("[data-done]") : null;
+    if (doneBtn){
+      var key = doneBtn.getAttribute("data-done");
+      if (lsGet(key) === "1") lsDel(key); else lsSet(key, "1");
+      var on = lsGet(key) === "1";
+      doneBtn.classList.toggle("done", on);
+      doneBtn.textContent = on ? doneBtn.getAttribute("data-on") : doneBtn.getAttribute("data-label");
+      refreshProgress();
+      return;
+    }
+    var goto = tgt.closest ? tgt.closest("[data-goto]") : null;
+    if (goto){
+      var parts = goto.getAttribute("data-goto").split(":");
+      var sec = document.getElementById(parts[0] + "-" + parts[1]);
+      if (sec) sec.scrollIntoView({ behavior:"smooth", block:"start" });
+      return;
+    }
+    var tar = tgt.closest ? tgt.closest("[data-target]") : null;
+    if (tar){
+      var sid = "s3";
+      lsSet("v." + sid + ".target", tar.getAttribute("data-target"));
+      var cards = document.querySelectorAll("[data-target]");
+      for (var i=0;i<cards.length;i++){ cards[i].classList.toggle("on", cards[i] === tar); }
+      var cur = document.getElementById("t3cur");
+      var s3 = sessionById("s3");
+      if (cur && s3){ var tt = targetOf(s3); if (tt) cur.textContent = tt.name; }
+      refreshTemplates();
+      return;
+    }
+    var reset = tgt.closest ? tgt.closest("[data-reset]") : null;
+    if (reset && reset.getAttribute("data-reset") === "q3"){
+      lsDel("w.q3.role"); lsDel("w.q3.aud"); lsDel("w.q3.fmt");
+      var dIn = document.querySelectorAll("[data-w]");
+      for (var j=0;j<dIn.length;j++){
+        var wk = dIn[j].getAttribute("data-w");
+        if (wk === "w.q3.role") dIn[j].value = "너는 종무소 사무장이야.";
+        else if (wk === "w.q3.aud") dIn[j].value = "60~70대 신도님께 보낼 문자야.";
+        else if (wk === "w.q3.fmt") dIn[j].value = "3문장, 정중한 말투로.";
+      }
+      updateQ3(); return;
+    }
+    if (tgt.closest && tgt.closest("#infoToggle")){
+      var panel = document.getElementById("infoPanel");
+      var open = panel.hasAttribute("hidden");
+      if (open) panel.removeAttribute("hidden"); else panel.setAttribute("hidden","");
+      document.getElementById("infoToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      document.getElementById("ichev").textContent = open ? "접기 ▴" : "고치기 ▾";
+      return;
+    }
+  });
+
+  function onEdit(e){
+    var el = e.target;
+    if (!el || !el.matches) return;
+    if (el.matches("[data-f]")){
+      var id = el.getAttribute("data-f");
+      var val = el.value;
+      if (val === "") lsDel("f."+id); else lsSet("f."+id, val);
+      syncFieldInputs(id, val, el);
+      refreshChips();
+      refreshTemplates();
+      for (var i=0;i<CVS.length;i++) CVS[i]();
+    } else if (el.matches("[data-v]")){
+      var pair = el.getAttribute("data-v").split(".");
+      var k = "v." + pair[0] + "." + pair[1];
+      if (el.value === "") lsSet(k, ""); else lsSet(k, el.value);
+      refreshTemplates();
+    } else if (el.matches("[data-w]")){
+      lsSet(el.getAttribute("data-w"), el.value);
+      updateQ3();
+    } else if (el.matches("[data-r]")){
+      lsSet(el.getAttribute("data-r"), el.value);
+      updateRec();
+    } else if (el.matches("[data-chk]")){
+      var ck = el.getAttribute("data-chk");
+      if (el.checked) lsSet(ck, "1"); else lsDel(ck);
+    }
+  }
+  document.addEventListener("input", onEdit);
+  document.addEventListener("change", onEdit);
+
+  /* ── boot ─────────────────────────────────────────── */
+  function boot(){
+    /* fields → inputs */
+    var inputs = document.querySelectorAll("[data-f]");
+    for (var i=0;i<inputs.length;i++){
+      var id = inputs[i].getAttribute("data-f");
+      if (!inputs[i].value) inputs[i].value = fv(id);
+    }
+    render();
+  }
+
+  /* If a data/lessons.json sits beside the page (GitHub/Vercel), use it. */
+  function upgrade(){
+    if (!window.fetch) return;
+    fetch("data/lessons.json", { cache:"no-cache" }).then(function(r){
+      if (!r.ok) throw new Error("no file");
+      return r.json();
+    }).then(function(d){
+      if (!d || !d.sessions || !d.sessions.length) return;
+      if (JSON.stringify(d) === JSON.stringify(DATA)) return;
+      DATA = d; FIELDS = d.fields || []; SESSIONS = d.sessions || [];
+      TPLS = [];
+      boot();
+    }).catch(function(){ /* keep embedded fallback */ });
+  }
+
+  boot();
+  upgrade();
+})();
+</script>
+</body>
+</html>
